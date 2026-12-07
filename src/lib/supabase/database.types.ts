@@ -524,9 +524,12 @@ export type Database = {
           created_at: string
           current_rank: string
           display_name: string | null
+          firstname: string | null
           id: string
           last_active_on: string | null
+          lastname: string | null
           locale: string
+          phone: string | null
           streak_days: number
           updated_at: string
           username: string | null
@@ -538,9 +541,12 @@ export type Database = {
           created_at?: string
           current_rank?: string
           display_name?: string | null
+          firstname?: string | null
           id: string
           last_active_on?: string | null
+          lastname?: string | null
           locale?: string
+          phone?: string | null
           streak_days?: number
           updated_at?: string
           username?: string | null
@@ -551,9 +557,12 @@ export type Database = {
           created_at?: string
           current_rank?: string
           display_name?: string | null
+          firstname?: string | null
           id?: string
           last_active_on?: string | null
+          lastname?: string | null
           locale?: string
+          phone?: string | null
           streak_days?: number
           updated_at?: string
           username?: string | null

@@ -1,1 +1,12 @@
-import type { Metadata } from "next"; import "./globals.css"; export const metadata: Metadata={title:"WAT English Quest | J-1 Interview English",description:"Learn English step by step for your J-1 visa and Work & Travel interviews."}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+import type { Metadata } from "next";
+import "./globals.css";
+import "./auth.css";
+
+export const metadata: Metadata = {
+  title: "WAT English Quest | English for Work & Travel USA",
+  description: "Build practical English for your Work & Travel USA journey, from English foundations to J-1 interview and workplace communication.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
+}

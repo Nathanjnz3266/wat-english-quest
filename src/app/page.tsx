@@ -1,247 +1,70 @@
-"use client";
+import Link from "next/link";
 
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import Image from "next/image";
-import { chapters, employer29, employerSections, rankBands, skillGates, skillTests } from "../data/course";
-import ChapterLearningFlow from "../components/chapter-learning-flow";
-import { employerQuestionBank, visaQuestionBank } from "../data/interview-question-bank";
-import researchSources from "../data/research-sources.json";
-import { rolePractice, workplaceScenarios } from "../data/employer-scenarios";
+const features = [
+  { number: "01", icon: "✦", title: "Build your English foundation", copy: "Start from Pre-A1 and grow step by step with practical lessons, vocabulary and guided practice." },
+  { number: "02", icon: "◎", title: "Prepare for your J-1 interview", copy: "Practice the questions you may hear about your studies, plans, program and reasons for joining." },
+  { number: "03", icon: "↗", title: "Get ready for the workplace", copy: "Learn useful English for communicating with supervisors, coworkers and guests in the United States." },
+];
 
-type View = "home" | "visa" | "employer" | "skills" | "tutor" | "profile" | "research";
-type Skill = "reading" | "listening" | "speaking";
-type Message = { role: "assistant" | "user"; text: string };
-type SkillQuestion = { q:string; a?:string[]; correct?:number; why?:string; audio?:string; rubric?:string };
-type SpeechRecognitionEventLike = { results: ArrayLike<ArrayLike<{transcript:string}>> };
-type SpeechRecognitionLike = { lang:string; interimResults:boolean; maxAlternatives:number; onstart?:()=>void; onresult?:(e:SpeechRecognitionEventLike)=>void; onerror?:()=>void; onend?:()=>void; start:()=>void };
-type SpeechRecognitionWindow = Window & { SpeechRecognition?: new()=>SpeechRecognitionLike; webkitSpeechRecognition?: new()=>SpeechRecognitionLike };
-type Progress = { completed: number[]; chapterScores: Record<number,number>; employerCompleted: number[]; xp: number; minutes: number; answers: Record<string,string>; attempts: Record<string,number>; assessments: Partial<Record<Skill,number>>; seen: string[]; streak: number; lastDay: string; correctAnswers:number; wrongAnswers:number; achievements:string[]; equippedTitleId:string|null };
-const initial: Progress = { completed: [], chapterScores: {}, employerCompleted: [], xp: 0, minutes: 0, answers: {}, attempts: {}, assessments: {}, seen: [], streak: 1, lastDay: "", correctAnswers:0, wrongAnswers:0, achievements:[], equippedTitleId:null };
-type Achievement = {id:string;name:string;description:string;title:string;condition:(p:Progress)=>boolean};
-const achievementDefinitions:Achievement[]=[
- {id:"first-chapter",name:"First Steps",description:"Complete your first J-1 chapter.",title:"Trail Starter",condition:p=>p.completed.length>=1},
- {id:"five-chapters",name:"Foundation Builder",description:"Complete five J-1 chapters.",title:"Word Builder",condition:p=>p.completed.length>=5},
- {id:"j1-finisher",name:"J-1 Journey Finisher",description:"Complete all 20 J-1 chapters.",title:"Visa Pathfinder",condition:p=>p.completed.length>=20},
- {id:"first-shift",name:"First Shift",description:"Finish your first Employer chapter.",title:"Team Player",condition:p=>p.employerCompleted.length>=1},
- {id:"workplace-graduate",name:"Workplace Graduate",description:"Complete all 7 Employer chapters.",title:"Workplace Pro",condition:p=>p.employerCompleted.length>=7},
- {id:"full-quest",name:"The Full Quest",description:"Complete all 27 chapters across both courses.",title:"Quest Champion",condition:p=>p.completed.length>=20&&p.employerCompleted.length>=7},
- {id:"perfect-chapter",name:"Perfect Chapter",description:"Earn a 100% chapter score.",title:"Perfectionist",condition:p=>Object.values(p.chapterScores).some(v=>v>=100)},
- {id:"accuracy-ace",name:"Accuracy Ace",description:"Reach at least 90% accuracy across 20 graded answers.",title:"Sharp Mind",condition:p=>p.correctAnswers+p.wrongAnswers>=20&&p.correctAnswers/(p.correctAnswers+p.wrongAnswers)>=.9},
- {id:"steady-learner",name:"Steady Learner",description:"Spend five hours learning.",title:"Consistent Learner",condition:p=>p.minutes>=300},
- {id:"skill-collector",name:"Skill Collector",description:"Complete all three skill assessments.",title:"Skill Seeker",condition:p=>Object.keys(p.assessments).length>=3},
- {id:"mock-interview",name:"Interview Courage",description:"Complete five mock interview answers.",title:"Courageous Candidate",condition:p=>p.seen.filter(x=>x.startsWith("mock-")).length>=5}
+const steps = [
+  { n: "01", title: "Learn at your pace", copy: "Short lessons make it easier to build a daily learning habit." },
+  { n: "02", title: "Practice with purpose", copy: "Use real-life prompts, listening activities and speaking exercises." },
+  { n: "03", title: "Track your progress", copy: "Earn XP, unlock achievements and see how far you have come." },
 ];
-const awardEligibleAchievements=(p:Progress):Progress=>{const ids=achievementDefinitions.filter(a=>a.condition(p)).map(a=>a.id);const next=[...new Set([...p.achievements,...ids])];return next.length===p.achievements.length?p:{...p,achievements:next};};
-const phases = [
- {id:1,title:"Phase 1 · English Foundations",range:"Chapters 01–05",start:0,end:5,weeks:"Weeks 1–3",goal:"ปูพื้นฐานภาษาอังกฤษ การเรียงประโยค คำถาม และการแนะนำตัว"},
- {id:2,title:"Phase 2 · Personal & Academic Profile",range:"Chapters 06–10",start:5,end:10,weeks:"Weeks 4–6",goal:"พูดเกี่ยวกับการเรียน ครอบครัว ประสบการณ์ ตัวเลข และการฟังคำสั่ง"},
- {id:3,title:"Phase 3 · J-1 Program Knowledge",range:"Chapters 11–15",start:10,end:15,weeks:"Weeks 7–9",goal:"เข้าใจโครงการ J-1 นายจ้าง Job Offer แผนเดินทาง และหน้าที่ผู้เข้าร่วม"},
- {id:4,title:"Phase 4 · Visa Interview Ready",range:"Chapters 16–20",start:15,end:20,weeks:"Weeks 10–12",goal:"เตรียมเอกสาร อธิบายวัตถุประสงค์ แผนอนาคต และฝึกสัมภาษณ์เต็มรูปแบบ"}
-];
-const rankFor = (score:number) => rankBands.find(x => score >= x.min && score <= x.max) ?? rankBands[0];
-const speak = (text:string) => { if (typeof window !== "undefined" && "speechSynthesis" in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "en-US"; utterance.rate = 0.88; window.speechSynthesis.speak(utterance); } };
-function useProgress() {
- const [progress,setProgressState] = useState<Progress>(initial);
- const setProgress:Dispatch<SetStateAction<Progress>>=(action)=>setProgressState(prev=>awardEligibleAchievements(typeof action==="function"?(action as (p:Progress)=>Progress)(prev):action));
- const [ready,setReady] = useState(false);
- // Hydrate browser-only progress after the first render to avoid server/client markup mismatch.
- // eslint-disable-next-line react-hooks/set-state-in-effect
- useEffect(()=>{ try { const raw=localStorage.getItem("wat-quest-progress-v2"); if(raw) { const saved=JSON.parse(raw); const merged={...initial,...saved}; merged.correctAnswers=Number(merged.correctAnswers)||0; merged.wrongAnswers=Number(merged.wrongAnswers)||0; merged.achievements=Array.isArray(merged.achievements)?merged.achievements:[]; merged.equippedTitleId=merged.equippedTitleId??null; if(!saved.chapterScores) merged.chapterScores=Object.fromEntries((saved.completed??[]).map((index:number)=>[index+1,100])); setProgress(merged); } } catch {} setReady(true); },[]);
- useEffect(()=>{ if(ready) localStorage.setItem("wat-quest-progress-v2",JSON.stringify(progress)); },[progress,ready]);
- useEffect(()=>{ if(!ready) return; const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setProgress(p=>({...p,minutes:p.minutes+1}));},60000); return ()=>window.clearInterval(timer); },[ready]);
- return [progress,setProgress,ready] as const;
-}
-export default function Home() {
- const [progress,setProgress,ready] = useProgress();
- const [view,setView] = useState<View>("home");
- const [activeChapter,setActiveChapter] = useState<number|null>(null);
- const [feedback,setFeedback] = useState("");
- const [employerSection,setEmployerSection] = useState(1);
- const [employerMode,setEmployerMode] = useState<"learn"|"questions"|"mock">("learn");
- const [mockSet,setMockSet] = useState<string[]>([]);
- const [mockIndex,setMockIndex] = useState(0);
- const [mockAnswer,setMockAnswer] = useState("");
- const [skill,setSkill] = useState<Skill>("reading");
- const [assessmentIndex,setAssessmentIndex] = useState(0);
- const [assessmentAnswers,setAssessmentAnswers] = useState<number[]>([]);
- const [assessmentDone,setAssessmentDone] = useState(false);
- const [speakingRating,setSpeakingRating] = useState(6);
- const [speechText,setSpeechText] = useState("");
- const [speechStatus,setSpeechStatus] = useState("");
- const [messages,setMessages] = useState<Message[]>([{role:"assistant",text:"สวัสดีครับ! ผมเป็น English Practice Coach ช่วยฝึกประโยคพื้นฐาน อธิบายแกรมมาร์ และซ้อมตอบสัมภาษณ์ได้ ลองพิมพ์ประโยคภาษาอังกฤษที่อยากฝึกได้เลยครับ"}]);
- const [chatInput,setChatInput] = useState("");
- const [employerResponse,setEmployerResponse] = useState("");
- const [expandedQuestion,setExpandedQuestion] = useState<string|null>(null);
- const [researchTrack,setResearchTrack] = useState<"employer"|"visa">("employer");
- const completed = progress.completed;
- const completedAssessmentCount = Object.keys(progress.assessments).length;
- const assessmentTotal = (progress.assessments.reading ?? 0) + (progress.assessments.listening ?? 0) + (progress.assessments.speaking ?? 0);
- const assessmentLevelScore = completedAssessmentCount ? assessmentTotal/completedAssessmentCount : 0;
- const currentRank = rankFor(assessmentLevelScore);
- const chapter = activeChapter === null ? null : chapters[activeChapter];
- const totalProgress = Math.round(completed.length/chapters.length*100);
- const totalCourseChapters=chapters.length+employerSections.length;
- const completedCourseChapters=completed.length+progress.employerCompleted.length;
- const gradedAnswers=progress.correctAnswers+progress.wrongAnswers;
- const correctPercent=gradedAnswers?Math.round(progress.correctAnswers/gradedAnswers*100):0;
- const wrongPercent=gradedAnswers?100-correctPercent:0;
- const earnedAchievements=achievementDefinitions.filter(a=>progress.achievements.includes(a.id));
- const equippedTitle=achievementDefinitions.find(a=>a.id===progress.equippedTitleId&&progress.achievements.includes(a.id));
- const phaseScore = (phaseIndex:number) => { const phase=phases[phaseIndex]; const scores=Array.from({length:phase.end-phase.start},(_,offset)=>progress.chapterScores[phase.start+offset+1]??0); return Math.round(scores.reduce((sum,score)=>sum+score,0)/scores.length); };
- const phaseComplete = (phaseIndex:number) => { const phase=phases[phaseIndex]; const allDone=Array.from({length:phase.end-phase.start},(_,offset)=>completed.includes(phase.start+offset)).every(Boolean); return allDone && phaseScore(phaseIndex)>80; };
- const phaseUnlocked = (phaseIndex:number) => phaseIndex===0 || phaseComplete(phaseIndex-1);
- const unlockedChapter = (index:number) => { const phaseIndex=phases.findIndex(p=>index>=p.start && index<p.end); return phaseUnlocked(phaseIndex) && (index===0 || completed.includes(index-1)); };
- const questions: SkillQuestion[] = skill==="reading" ? skillTests.reading : skill==="listening" ? skillTests.listening : skillTests.speaking;
- const gateMet = progress.completed.length >= skillGates[skill];
- const startChapter = (index:number) => { if(!unlockedChapter(index)) return; setActiveChapter(index); setView("visa"); };
- const beginAssessment = () => { setAssessmentIndex(0); setAssessmentAnswers([]); setAssessmentDone(false); setSpeechText(""); setSpeakingRating(6); };
- const assessmentSubmit = () => {
-  const score = skill==="speaking" ? speakingRating*10 : Math.round(assessmentAnswers.filter((a,i)=>a===(questions[i].correct ?? -1)).length / questions.length *100);
-  setAssessmentDone(true);
-  setProgress(p=>({...p,assessments:{...p.assessments,[skill]:score},xp:p.xp+Math.round(score/10)*5}));
- };
- const beginMock = () => { const unseen=employer29.filter(q=>!progress.seen.includes("mock-"+q)); const pool=unseen.length>=5?unseen:employer29; const selected=[...pool].sort(()=>Math.random()-.5).slice(0,5); setMockSet(selected); setMockIndex(0); setMockAnswer(""); setEmployerMode("mock"); };
- const submitMock = () => { if(!mockAnswer.trim()) return; setProgress(p=>({...p,seen:[...p.seen,"mock-"+mockSet[mockIndex]],xp:p.xp+5})); if(mockIndex<mockSet.length-1){setMockIndex(x=>x+1);setMockAnswer("");} else {setEmployerMode("learn");setFeedback("Mock interview completed. Review your answers and practise again.");} };
- const sendChat = () => {
-  const q=chatInput.trim(); if(!q) return;
-  const lower=q.toLowerCase();
-  let response="Good try! ลองใช้ประโยคสั้น ๆ ก่อนนะครับ: Subject + Verb + Object. พิมพ์ประโยคอีกครั้งได้เลย";
-  if(lower.includes("why") || lower.includes("because")) response="คำถาม Why ถามเหตุผล ลองตอบด้วยโครงสร้าง: I want to ___ because ___. เช่น I want to improve my English because I want to communicate with people from different cultures.";
-  else if(lower.includes("introduce") || lower.includes("name")) response="เริ่มแนะนำตัวแบบง่าย ๆ: Hello, my name is ___. I am a student at ___. My major is ___. เติมข้อมูลจริงของคุณลงในช่องว่างได้เลย";
-  else if(lower.includes("grammar") || lower.includes("tense")) response="จำง่าย ๆ: Present = I work. Past = I worked. Future = I will work. ลองยกตัวอย่างของตัวเองหนึ่งประโยคครับ";
-  else if(lower.includes("visa") || lower.includes("j-1")) response="สำหรับ J-1 ให้ตอบตามข้อมูลจริงและเอกสารของคุณเสมอ ผมช่วยฝึกภาษาและความเข้าใจได้ แต่ไม่สามารถรับรองผลวีซ่าแทนเจ้าหน้าที่ได้";
-  else if(lower.includes("correct") || lower.includes("check")) response="ส่งประโยคที่ต้องการตรวจมาได้เลยครับ ผมจะช่วยดูไวยากรณ์และเสนอเวอร์ชันที่เป็นธรรมชาติมากขึ้น";
-  setMessages(m=>[...m,{role:"user",text:q},{role:"assistant",text:response}]); setChatInput("");
- };
- const startSpeech = () => {
-  const w=window as SpeechRecognitionWindow; const Recognition=w.SpeechRecognition||w.webkitSpeechRecognition;
-  if(!Recognition){setSpeechStatus("เบราว์เซอร์นี้ยังไม่รองรับ Speech Recognition ลองใช้ Chrome เวอร์ชันล่าสุดหรือพิมพ์คำตอบแทน");return;}
-  const rec=new Recognition(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=1;
-  rec.onstart=()=>setSpeechStatus("กำลังฟัง... พูดภาษาอังกฤษได้เลย");
-  rec.onresult=(e:SpeechRecognitionEventLike)=>{setSpeechText(e.results[0][0].transcript);setSpeechStatus("รับเสียงแล้ว ลองฟังและตรวจข้อความด้านล่าง");};
-  rec.onerror=()=>setSpeechStatus("ไม่สามารถรับเสียงได้ ลองอนุญาตไมโครโฟนและพูดอีกครั้ง");
-  rec.onend=()=>{}; rec.start();
- };
- if(!ready) return <main className="loading-screen">Preparing your learning journey…</main>;
- return <main className="app-shell">
-  <aside className="sidebar">
-   <button className="brand" onClick={()=>{setView("home");setActiveChapter(null);}}><span className="brand-mark">WQ</span><span><b>WAT English Quest</b><small>Learn · Practice · Grow</small></span></button>
-   <p className="eyebrow sidebar-label">YOUR LEARNING</p>
-   <nav className="side-nav">
-    {([{id:"home",label:"Overview",icon:"⌂"},{id:"visa",label:"J-1 Visa · 3 months",icon:"◈"},{id:"employer",label:"Employer · 6 hours",icon:"▤"},{id:"skills",label:"Skill assessments",icon:"◎"},{id:"tutor",label:"AI practice coach",icon:"✧"},{id:"research",label:"Research & question bank",icon:"⌕"}] as {id:View;label:string;icon:string}[]).map(n=><button key={n.id} onClick={()=>{setView(n.id);if(n.id!=="visa")setActiveChapter(null);}} className={view===n.id?"nav-link active":"nav-link"}><span>{n.icon}</span>{n.label}</button>)}
-   </nav>
-  </aside>
-  <section className="main-content">
-   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":"Your learning profile"}</h1></div><button className="progress-icon-button" onClick={()=>setView("profile")} aria-label="Open My Progress" title="My Progress"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/></button></header>
-   {view==="home" && <>
-    <section className="overview-welcome">
-     <div className="overview-welcome-copy"><p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h2>Small steps.<br/><span>Real confidence.</span></h2><p>Build the English you need for your Work & Travel journey — one chapter at a time.</p>
-      <div className="overview-welcome-actions"><button className="primary-button" onClick={()=>startChapter(completed.length<chapters.length?completed.length:0)}> {completed.length===0?"Start your first chapter":"Continue learning"} <span aria-hidden="true">↗</span></button><span className="overview-time-chip">◷ {Math.floor(progress.minutes/60)}h {progress.minutes%60}m learned</span></div>
-     </div>
-     <div className="overview-illustration" aria-hidden="true"><div className="overview-orbit orbit-one"/><div className="overview-orbit orbit-two"/><div className="overview-sun">✦</div><div className="overview-book"><span>EN</span><b>YOUR<br/>NEXT<br/>CHAPTER</b><i/></div><span className="overview-floating-note note-one">hello!</span><span className="overview-floating-note note-two">Let’s grow</span></div>
-    </section>
-    <section className="overview-journey-strip" aria-label="Course progress summary">
-     <div className="overview-journey-heading"><div><span className="overview-section-kicker">YOUR JOURNEY</span><h3>Look how far you’ve come</h3></div><button className="overview-text-link" onClick={()=>setView("profile")}>View progress <span>→</span></button></div>
-     <div className="overview-progress-row"><div className="overview-progress-label"><span>J-1 Interview English</span><b>{totalProgress}%</b></div><div className="overview-progress-track" role="progressbar" aria-label="J-1 course progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={totalProgress}><span style={{width:totalProgress+"%"}}/></div><p>{completed.length} of 20 chapters completed <span>·</span> Pre-A1 → interview-ready</p></div>
-     <div className="overview-mini-milestones"><div className={completed.length>0?"reached":""}><span>01</span><b>Build foundations</b><small>Chapters 1–5</small></div><i/><div className={completed.length>=5?"reached":""}><span>02</span><b>Find your voice</b><small>Chapters 6–10</small></div><i/><div className={completed.length>=10?"reached":""}><span>03</span><b>Know your program</b><small>Chapters 11–15</small></div><i/><div className={completed.length>=15?"reached":""}><span>04</span><b>Interview ready</b><small>Chapters 16–20</small></div></div>
-    </section>
-    <section className="overview-next-section">
-     <div className="overview-section-heading"><div><span className="overview-section-kicker">PICK UP WHERE YOU LEFT OFF</span><h3>Your learning paths</h3><p>Two focused courses, one goal: communicate with confidence.</p></div></div>
-     <div className="overview-path-grid">
-      <button className="overview-path-card overview-path-j1" onClick={()=>setView("visa")}><div className="overview-path-top"><span className="overview-path-symbol">✦</span><span className="overview-path-tag">12-WEEK COURSE</span></div><div className="overview-path-content"><h4>J-1 Visa Interview</h4><p>Everyday English, your story, program knowledge and interview practice.</p><div className="overview-path-bottom"><span>{completed.length}/20 chapters <b>·</b> {totalProgress}%</span><span className="overview-path-arrow">→</span></div><div className="overview-path-bar"><span style={{width:totalProgress+"%"}}/></div></div></button>
-      <button className="overview-path-card overview-path-employer" onClick={()=>setView("employer")}><div className="overview-path-top"><span className="overview-path-symbol">⌁</span><span className="overview-path-tag">6-HOUR INTENSIVE</span></div><div className="overview-path-content"><h4>Employer Interview</h4><p>Workplace phrases, job scenarios and practical interview answers.</p><div className="overview-path-bottom"><span>{progress.employerCompleted.length}/7 chapters <b>·</b> {Math.round(progress.employerCompleted.length/7*100)}%</span><span className="overview-path-arrow">→</span></div><div className="overview-path-bar"><span style={{width:(progress.employerCompleted.length/7*100)+"%"}}/></div></div></button>
-     </div>
-    </section>
-    <section className="overview-lower-grid">
-     <div className="overview-quick-card"><div className="overview-card-heading"><div><span className="overview-section-kicker">A LITTLE PRACTICE GOES A LONG WAY</span><h3>Quick ways to grow</h3></div><span className="overview-sparkle">✧</span></div><button onClick={()=>setView("skills")}><span className="overview-quick-icon">◎</span><span><b>Check your English skills</b><small>Reading · Listening · Speaking</small></span><span className="overview-quick-arrow">↗</span></button><button onClick={()=>setView("tutor")}><span className="overview-quick-icon">✎</span><span><b>Practice a conversation</b><small>Try answers at your own pace</small></span><span className="overview-quick-arrow">↗</span></button><button onClick={()=>setView("research")}><span className="overview-quick-icon">⌕</span><span><b>Explore interview questions</b><small>Learn from reliable references</small></span><span className="overview-quick-arrow">↗</span></button></div>
-     <div className="overview-reward-card"><span className="overview-section-kicker">YOUR LITTLE WINS</span><div className="overview-reward-medal">✦</div><h3>{earnedAchievements.length?earnedAchievements[earnedAchievements.length-1].name:"Your first achievement is waiting"}</h3><p>{earnedAchievements.length?earnedAchievements[earnedAchievements.length-1].description:"Finish a chapter, practise consistently or reach a learning milestone to earn your first badge and title."}</p><div className="overview-reward-footer"><span>{earnedAchievements.length} achievements unlocked</span><button onClick={()=>setView("profile")}>See rewards →</button></div></div>
-    </section>
-    <p className="overview-footer-note"><span>✦</span> Progress at your pace. Every completed chapter is a step toward feeling ready.</p>
-   </>}
-   {view==="visa" && <>
-    {chapter ? <section className="lesson-view">
-      <button className="back-link" onClick={()=>setActiveChapter(null)}>← All chapters</button>
-      <div className="lesson-heading"><div><p className="eyebrow">CHAPTER {String(chapter.id).padStart(2,"0")} / 20 · 12-WEEK COURSE</p><h2>{chapter.title}</h2><p>{chapter.thaiTitle} · {chapter.goal}</p></div><span className="lesson-xp">+40 XP</span></div>
-      <ChapterLearningFlow key={chapter.id} chapter={chapter} onTestSubmit={(correct,total)=>setProgress(p=>({...p,correctAnswers:p.correctAnswers+correct,wrongAnswers:p.wrongAnswers+(total-correct)}))} onComplete={(score)=>setProgress(p=>({...p,completed:p.completed.includes(chapter.id-1)?p.completed:[...p.completed,chapter.id-1],chapterScores:{...p.chapterScores,[chapter.id]:Math.max(p.chapterScores[chapter.id]??0,score)},xp:p.xp+30}))} />
-     </section> : <><div className="course-intro"><div><p className="eyebrow">12-WEEK BEGINNER PATH</p><h2>J-1 Visa Interview English</h2><p>20 Chapters · 3 Months · From Pre-A1 foundations toward practical interview communication.</p></div><div className="course-progress-badge"><b>{completed.length}/20</b><small>Chapters complete</small></div></div><div className="phase-roadmap">{phases.map((phase,phaseIndex)=>{const done=phaseComplete(phaseIndex);const open=phaseUnlocked(phaseIndex);const phaseChapters=chapters.slice(phase.start,phase.end);const finished=phaseChapters.filter((_,offset)=>completed.includes(phase.start+offset)).length;return <section className={"phase-card "+(!open?"phase-locked":"")} key={phase.id}><div className="phase-card-head"><div><small>{phase.weeks.toUpperCase()} · {phase.range.toUpperCase()}</small><h3>{phase.title}</h3><p>{phase.goal}</p></div><div className="phase-score"><b>{phaseScore(phaseIndex)}%</b><small>{finished}/{phaseChapters.length} chapters</small></div></div><div className="progress-track"><div style={{width:(finished/phaseChapters.length*100)+"%"}}/></div><div className="phase-status">{done?"✓ Phase passed · Next Phase unlocked":open?"In progress · 90 นาทีต่อบท · ต้องเรียนครบทุกบทและคะแนนรวมมากกว่า 80%":"🔒 Locked · ต้องผ่าน Phase ก่อนหน้า"}</div><div className="course-grid chapter-list">{phaseChapters.map((c,offset)=>{const i=phase.start+offset;const available=unlockedChapter(i);const score=progress.chapterScores[c.id]??0;return <button className={"course-card chapter-preview "+(available?"":"locked")} key={c.id} onClick={()=>startChapter(i)} disabled={!available}><span className={"chapter-number "+(completed.includes(i)?"complete":"")}>{completed.includes(i)?"✓":String(c.id).padStart(2,"0")}</span><span className="course-copy"><b>{c.title}</b><small>{c.goal}</small><em>{completed.includes(i)?"Passed · "+score+"%":available?"Start chapter →":"🔒 Complete previous chapter / Phase"}</em></span></button>})}</div></section>})}</div></>}
-   </>}
-   {view==="employer" && <section className="course-section"><div className="course-intro"><div><p className="eyebrow">6-HOUR INTENSIVE COURSE · 360 MINUTES</p><h2>Work & Travel Employer Interview</h2><p>Beginner-friendly interview training based on public agency guidance, job profiles and practical workplace situations.</p></div><div className="course-progress-badge"><b>{progress.employerCompleted.length}/7</b><small>Chapters complete</small></div></div><div className="employer-mode-tabs"><button className={employerMode==="learn"?"selected":""} onClick={()=>setEmployerMode("learn")}>Chapters</button><button className={employerMode==="questions"?"selected":""} onClick={()=>setEmployerMode("questions")}>29 question bank</button><button className={employerMode==="mock"?"selected":""} onClick={beginMock}>Mock interview</button></div>
-    {employerMode==="learn" && <div className="employer-layout"><div className="module-list">{employerSections.map(s=><button className={employerSection===s.id?"module-item active": "module-item"} key={s.id} onClick={()=>setEmployerSection(s.id)}><span>{String(s.id).padStart(2,"0")}</span><div><b>{s.title}</b><small>{s.minutes} min · {progress.employerCompleted.includes(s.id)?"Completed":"Not completed"}</small></div></button>)}</div><div className="module-detail">{(()=>{const s=employerSections[employerSection-1];return <><p className="eyebrow">CHAPTER {s.id} · {s.minutes} MINUTES</p><h3>{s.title}</h3><p>{s.goal}</p><h4>What you will learn</h4><ul>{s.topics.map(t=><li key={t}>{t}</li>)}</ul><h4>Practice prompts</h4>{s.prompts.map((q,i)=><div className="prompt-row" key={q}><span>{i+1}</span><b>{q}</b><button onClick={()=>speak(q)}>🔊</button></div>)}{s.id===5&&<><h4>Role-specific practice · 22 job families</h4><div className="role-practice-grid">{rolePractice.map(role=><article className="role-practice-card" key={role.role}><b>{role.role}</b><small>{role.thai}</small><ul>{role.tasks.map(task=><li key={task}>{task}</li>)}</ul><p><b>Scenario:</b> {role.question}</p><p className="role-answer">{role.answer}</p><button className="audio-button" onClick={()=>speak(role.answer)}>▶ Listen to sample</button></article>)}</div></>}{s.id===6&&<><h4>Workplace scenario lab · 8 situations</h4><div className="scenario-list">{workplaceScenarios.map((sc,i)=><article key={sc[0]}><b>{i+1}. {sc[0]}</b><p>{sc[1]}</p><small>{sc[2]}</small><button className="audio-button" onClick={()=>speak(sc[2])}>▶ Listen</button></article>)}</div></>}<div className="answer-practice"><label>Practise your answer</label><textarea value={employerResponse} onChange={e=>setEmployerResponse(e.target.value)} placeholder="Type a short, honest answer in English…"/><small>Tip: Answer directly, give one example, then stop. Edit the details to match your real experience.</small></div><button className="primary-button" onClick={()=>{if(!progress.employerCompleted.includes(s.id)){setProgress(p=>({...p,employerCompleted:[...p.employerCompleted,s.id],xp:p.xp+25}));setFeedback("Chapter marked complete. +25 XP");}else setFeedback("This chapter is already completed.");}}>Mark chapter complete · +25 XP</button>{feedback&&<div className="feedback good">{feedback}</div>}</>})()}</div></div>}
-    {employerMode==="questions" && <div className="question-bank"><div className="question-bank-head"><div><h3>Employer interview question bank</h3><p>15 structured questions with Thai meaning, pronunciation guide, beginner sample answer, translation and follow-up. The separate 29-topic legacy practice list is retained in the original course data.</p></div><span>{employerQuestionBank.length} detailed records</span></div>{employerQuestionBank.map((q,i)=><article className="research-question" key={q.id}><button className="research-question-toggle" onClick={()=>setExpandedQuestion(expandedQuestion===q.id?null:q.id)}><span>{String(i+1).padStart(2,"0")}</span><div><b>{q.question}</b><small>{q.category} · {q.level}</small></div><span>{expandedQuestion===q.id?"−":"+"}</span></button>{expandedQuestion===q.id&&<div className="research-answer"><p><b>คำแปล:</b> {q.thai}</p><p><b>คำอ่าน:</b> {q.pronunciation}</p><div className="sample-answer"><small>SAMPLE ANSWER</small><p>{q.answer}</p><button className="audio-button" onClick={()=>speak(q.answer)}>▶ Listen</button></div><p><b>คำแปลคำตอบ:</b> {q.answerThai}</p><p><b>คำอ่านคำตอบ:</b> {q.answerPronunciation}</p><p><b>Follow-up:</b> {q.followUps.join(" · ")}</p><p><b>เทคนิค:</b> {q.tips}</p><small className="source-label">Evidence: {q.sourceType}; learning reconstruction, not an official fixed question.</small></div>}</article>)}</div>}
-    {employerMode==="mock" && <div className="exercise-panel mock-panel"><span className="exercise-type">EMPLOYER MOCK INTERVIEW · {mockIndex+1}/{mockSet.length||5}</span><h3>{mockSet[mockIndex]||"Start a mock interview"}</h3><p>ตอบเป็นภาษาอังกฤษตามความจริง ใช้ประโยคง่าย ๆ ได้ ไม่ต้องท่องจำ</p><button className="audio-button" onClick={()=>speak(mockSet[mockIndex]||"Start mock interview")}>▶ Listen to question</button><textarea value={mockAnswer} onChange={e=>setMockAnswer(e.target.value)} placeholder="Type your answer here…"/><button className="primary-button" disabled={!mockAnswer.trim()} onClick={submitMock}>{mockIndex===mockSet.length-1?"Finish mock interview":"Submit & next question →"}</button><small>Each round rotates questions you have not practised recently. Self-review: Was your answer truthful, relevant and easy to understand?</small></div>}
-   </section>}
-   {view==="research" && <section className="course-section"><div className="course-intro"><div><p className="eyebrow">RESEARCH DATABASE · SNAPSHOT 07 DEC 2026</p><h2>Interview Research Center</h2><p>ฐานข้อมูลแหล่งอ้างอิง 40 รายการ แยกแหล่งข้อมูลนายจ้างและข้อมูลทางการ J-1</p></div><div className="course-progress-badge"><b>40</b><small>Source records</small></div></div><div className="employer-mode-tabs"><button className={researchTrack==="employer"?"selected":""} onClick={()=>setResearchTrack("employer")}>Employer ({researchSources.employerSources.length})</button><button className={researchTrack==="visa"?"selected":""} onClick={()=>setResearchTrack("visa")}>J-1 Visa ({researchSources.visaSources.length})</button></div><div className="source-list">{(researchTrack==="employer"?researchSources.employerSources:researchSources.visaSources).map(source=><article className="source-card" key={source.id}><div><span>{source.id}</span><b>{source.title}</b><small>{source.organization} · {source.type}</small><p>{source.use}</p><small>Accessed: {source.accessed} · Reliability: {source.reliability}</small></div><a href={source.url} target="_blank" rel="noreferrer">Open source ↗</a></article>)}</div><div className="question-bank"><div className="question-bank-head"><div><h3>J-1 Visa sample question bank</h3><p>คำถามฝึกที่สร้างจากประเด็นทางการ ไม่ใช่ชุดคำถามมาตรฐานของสถานทูต</p></div><span>{visaQuestionBank.length} questions</span></div>{visaQuestionBank.map((q,i)=><article className="research-question" key={q.id}><button className="research-question-toggle" onClick={()=>setExpandedQuestion(expandedQuestion===q.id?null:q.id)}><span>{String(i+1).padStart(2,"0")}</span><div><b>{q.question}</b><small>{q.category} · {q.level}</small></div><span>{expandedQuestion===q.id?"−":"+"}</span></button>{expandedQuestion===q.id&&<div className="research-answer"><p><b>คำแปล:</b> {q.thai}</p><p><b>คำอ่าน:</b> {q.pronunciation}</p><div className="sample-answer"><small>SAMPLE ANSWER</small><p>{q.answer}</p><button className="audio-button" onClick={()=>speak(q.answer)}>▶ Listen</button></div><p><b>คำแปลคำตอบ:</b> {q.answerThai}</p><p><b>คำอ่านคำตอบ:</b> {q.answerPronunciation}</p><p><b>Follow-up:</b> {q.followUps.join(" · ")}</p><p><b>เทคนิค:</b> {q.tips}</p><small className="source-label">Evidence: {q.sourceType}; not an official or guaranteed consular question.</small></div>}</article>)}</div></section>}{view==="skills" && <section className="course-section"><div className="course-intro"><div><p className="eyebrow">CEFR-ALIGNED · NOT AN OFFICIAL CERTIFICATE</p><h2>Test your English skills</h2><p>แต่ละทักษะมีเงื่อนไขปลดล็อกต่างกัน เพื่อให้มีพื้นฐานก่อนวัดระดับจริง</p></div></div><div className="skill-test-grid">{(["reading","listening","speaking"] as Skill[]).map(s=><article className="skill-test-card" key={s}><div className="skill-icon">{s==="reading"?"Aa":s==="listening"?"♫":"◖"}</div><p className="eyebrow">SKILL ASSESSMENT</p><h3>{s[0].toUpperCase()+s.slice(1)}</h3><p>{s==="reading"?"อ่านประกาศ ตารางงาน และคำแนะนำ":s==="listening"?"ฟังเวลา คำสั่ง และข้อมูลในที่ทำงาน":"พูดตอบสถานการณ์และคำถามสัมภาษณ์"}</p><div className="gate-info"><span>Unlock requirement</span><b>{skillGates[s]} chapters completed</b></div>{progress.assessments[s]!==undefined&&<div className="assessment-result">Latest score <b>{progress.assessments[s]}%</b></div>}<button className="primary-button full" disabled={progress.completed.length<skillGates[s]} onClick={()=>{setSkill(s);beginAssessment();}}> {progress.completed.length<skillGates[s]?"🔒 Locked":"Start assessment →"}</button></article>)}</div>
-    {assessmentDone && <div className="assessment-result-panel"><h3>{skill} assessment complete</h3><b>{progress.assessments[skill]}%</b><p>ผลนี้เป็นคะแนนจากชุดฝึกในเว็บ ไม่ใช่ใบรับรอง CEFR อย่างเป็นทางการ</p><button className="secondary-button" onClick={()=>setAssessmentDone(false)}>Close results</button></div>}
-    {!assessmentDone && gateMet && <div className="exercise-panel assessment-panel"><span className="exercise-type">{skill.toUpperCase()} · QUESTION {assessmentIndex+1}/{questions.length}</span><h3>{questions[assessmentIndex].q}</h3>{skill==="listening"&&<button className="audio-button" onClick={()=>speak(questions[assessmentIndex].audio ?? "")}>▶ Play audio</button>}{skill==="speaking"?<><button className="primary-button" onClick={startSpeech}>🎙 Record answer</button><p>{speechText}</p>{speechStatus&&<p className="hint-copy">{speechStatus}</p>}<textarea value={speechText} onChange={e=>setSpeechText(e.target.value)} placeholder="Speech recognition text appears here…"/><label className="self-rating">Self-review: how clearly did you communicate? <b>{speakingRating}/10</b><input type="range" min="1" max="10" value={speakingRating} onChange={e=>setSpeakingRating(Number(e.target.value))}/></label></>:<div className="choice-list">{(questions[assessmentIndex].a ?? []).map((a:string,i:number)=><button className={assessmentAnswers[assessmentIndex]===i?"choice selected-choice":"choice"} key={a} onClick={()=>setAssessmentAnswers(v=>{const n=[...v];n[assessmentIndex]=i;return n;})}>{a}</button>)}</div>}<button className="primary-button" disabled={assessmentAnswers[assessmentIndex]===undefined && !speechText} onClick={()=>{if(assessmentIndex<questions.length-1){setAssessmentIndex(i=>i+1);setAssessmentAnswers(a=>[...a,skill==="speaking"?0:-1]);if(skill==="speaking")setSpeechText("");}else assessmentSubmit();}}>{assessmentIndex===questions.length-1?"Submit assessment":"Next question →"}</button></div>}
-    {!assessmentDone && !gateMet && <p className="hint-copy">Complete at least {skillGates[skill]} chapters to unlock this assessment. Assessment results are stored locally on this device.</p>}
-   </section>}
-   {view==="tutor" && <section className="tutor-layout"><div className="tutor-intro"><p className="eyebrow">YOUR PRACTICE PARTNER</p><h2>Learn by asking questions</h2><p>ฝึกสร้างประโยค แก้แกรมมาร์ และซ้อมตอบคำถาม Work & Travel</p><span className="prototype-tag">Practice coach preview · API not connected</span></div><div className="chat-panel"><div className="chat-messages">{messages.map((m,i)=><div key={i} className={"chat-bubble "+m.role}>{m.text}</div>)}</div><div className="chat-input-row"><input value={chatInput} onChange={e=>setChatInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendChat()} placeholder="Ask in Thai or English…"/><button className="primary-button" onClick={sendChat}>Send</button></div></div><p className="hint-copy">หมายเหตุ: ตอนนี้เป็น Coach แบบตัวอย่างที่ใช้กฎตอบกลับ ยังไม่ได้เชื่อม GPT API และไม่มีการส่งข้อความออกนอกเครื่อง</p></section>}
-   {view==="profile" && <section className="profile-page">
-    <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>Learner</h2><p>Track your English-learning journey, achievements and next milestones.</p></div><span className="profile-local-tag"><span/> LOCAL PROFILE</span></div>
-    <div className="profile-overview-grid">
-     <section className="profile-rank-card">
-      <div className="profile-rank-card-top"><span className="profile-rank-icon">✦</span><span className="profile-rank-kicker">YOUR CURRENT RANK</span><span className="profile-rank-index">RANK {rankBands.findIndex(r=>r.name===currentRank.name)+1} / {rankBands.length}</span></div>
-      <div className="profile-rank-main"><div><h3>{currentRank.name}</h3><span className="profile-level-chip">{currentRank.level}</span></div><p>{currentRank.desc}</p></div>
-      <div className="profile-rank-progress-head"><span>Skill assessment progress</span><b>{Math.round(assessmentLevelScore)} / 100</b></div>
-      <div className="profile-rank-progress"><span style={{width:Math.min(100,Math.max(0,assessmentLevelScore))+"%"}}/></div>
-      <div className="profile-rank-foot"><span>Based on your completed skill assessments</span><strong>⚡ {progress.xp.toLocaleString()} XP earned</strong></div>
-     </section>
-     <section className="profile-stats-panel"><div className="profile-section-title"><div><p className="eyebrow">YOUR ACTIVITY</p><h3>Learning at a glance</h3></div><span className="profile-stat-count">4 KEY METRICS</span></div>
-      <div className="profile-stats profile-stats-four">
-       <div className="profile-stat-tile"><span className="profile-stat-icon">◷</span><div><small>Learning time</small><b>{Math.floor(progress.minutes/60)}h {progress.minutes%60}m</b></div></div>
-       <div className="profile-stat-tile"><span className="profile-stat-icon">◈</span><div><small>Chapters completed</small><b>{completedCourseChapters}<i> / {totalCourseChapters}</i></b><em>J-1 + Employer courses</em></div></div>
-       <div className="profile-stat-tile profile-accuracy-tile"><span className="profile-stat-icon">◎</span><div><small>Answer accuracy · Chapter Tests</small><b>{gradedAnswers?correctPercent+"%":"—"}</b><em>{correctPercent}% correct · {wrongPercent}% incorrect</em></div></div>
-       <div className="profile-stat-tile"><span className="profile-stat-icon">✧</span><div><small>Achievements</small><b>{earnedAchievements.length}<i> / {achievementDefinitions.length}</i></b></div></div>
-      </div>
-     </section>
-    </div>
-    <section className="profile-achievements"><div className="profile-section-title"><div><p className="eyebrow">MILESTONES & REWARDS</p><h3>Achievements</h3><p>Complete learning challenges to unlock badges and collectible account titles.</p></div><span className="profile-rank-summary">{earnedAchievements.length} / {achievementDefinitions.length} unlocked</span></div><div className="profile-achievement-grid">{achievementDefinitions.map(a=>{const unlocked=progress.achievements.includes(a.id);const equipped=progress.equippedTitleId===a.id;return <article className={"profile-achievement-card "+(unlocked?"unlocked":"locked")} key={a.id}><div className="profile-achievement-top"><span className="profile-achievement-icon">{unlocked?"✦":"◇"}</span><span className="profile-achievement-state">{unlocked?"UNLOCKED":"LOCKED"}</span></div><h4>{a.name}</h4><p>{a.description}</p><div className="profile-achievement-title"><small>REWARD TITLE</small><b>{a.title}</b></div>{unlocked&&<button className={"profile-title-button "+(equipped?"equipped":"")} onClick={()=>setProgress(p=>({...p,equippedTitleId:equipped?null:a.id}))}>{equipped?"✓ Equipped":"Equip title"}</button>}</article>})}</div></section>
-    <section className="profile-rank-roadmap"><div className="profile-section-title"><div><p className="eyebrow">YOUR GROWTH PATH</p><h3>CEFR-inspired learning ranks</h3><p>Keep practising to unlock the next stage of your English journey.</p></div><span className="profile-rank-summary">{rankBands.findIndex(r=>r.name===currentRank.name)+1} of {rankBands.length} ranks</span></div>
-     <div className="profile-rank-steps">{rankBands.map((r,index)=>{const active=r.name===currentRank.name;const passed=index<rankBands.findIndex(x=>x.name===currentRank.name);return <div className={"profile-rank-step "+(active?"active ":"")+(passed?"passed":"")} key={r.name}><span className="profile-step-marker">{passed?"✓":String(index+1).padStart(2,"0")}</span><div className="profile-step-copy"><div><b>{r.name}</b><span>{r.level}</span></div><small>{r.desc}</small></div>{active&&<em>YOU ARE HERE</em>}</div>})}</div>
-    </section>
-    <div className="profile-bottom-row"><p className="readiness-note">Interview Readiness is a learning rubric based on course progress (40%), Employer chapters (25%) and skill assessments (35%). It is not a hiring or visa probability.</p><button className="profile-reset-button" onClick={()=>{if(confirm("Reset all local learning progress? This cannot be undone.")){setProgress(initial);setActiveChapter(null);setView("home");}}}>Reset local progress</button></div>
-   </section>}
-   <details className="research-details">
-    <summary>
-     <span className="research-summary-mark">RQ<span>·</span></span>
-     <span className="research-summary-copy"><small>REFERENCE LIBRARY · 08 SOURCES</small><b>Research sources & learning standards</b><em>Explore the references behind this learning programme</em></span>
-     <span className="research-summary-action">VIEW SOURCES <span aria-hidden="true">↗</span></span>
-    </summary>
-    <div className="research-content">
-     <aside className="research-editorial">
-      <p className="research-overline">THE FOUNDATION</p>
-      <h3>Built on reliable information. Designed for real communication.</h3>
-      <p>เราใช้แหล่งข้อมูลที่เผยแพร่ต่อสาธารณะ เพื่อออกแบบบทเรียนภาษาอังกฤษและสถานการณ์ฝึกสำหรับผู้เข้าร่วม Work & Travel โดยเน้นการนำไปใช้สื่อสารได้จริง</p>
-      <div className="research-foundation-list">
-       <div><span>01</span><p><b>Official guidance</b><small>ข้อมูลโครงการ J-1 จากหน่วยงานที่เกี่ยวข้อง</small></p></div>
-       <div><span>02</span><p><b>Language framework</b><small>กรอบระดับภาษาและแนวทางประเมินทักษะ</small></p></div>
-       <div><span>03</span><p><b>Practical preparation</b><small>ข้อมูลเตรียมตัวและตัวอย่างบริบทการทำงาน</small></p></div>
-      </div>
-      <p className="research-editorial-note">Educational use only · Not an official test or visa assessment</p>
-     </aside>
-     <div className="research-directory">
-      <section className="research-source-group">
-       <header><span className="research-group-number">01</span><div><h4>Official J-1 information</h4><p>Programme rules, participant guidance and visa information</p></div><span className="research-group-total">03 SOURCES</span></header>
-       <a className="research-source-row" href="https://j1visa.state.gov/programs/summer-work-travel/" target="_blank" rel="noreferrer"><span className="research-source-type">GOV</span><span className="research-source-copy"><b>BridgeUSA · Summer Work Travel</b><small>Programme purpose, eligibility and participant requirements</small></span><span className="research-source-arrow">↗</span></a>
-       <a className="research-source-row" href="https://j1visa.state.gov/participants/how-to-apply/interviews-documents/" target="_blank" rel="noreferrer"><span className="research-source-type">GOV</span><span className="research-source-copy"><b>BridgeUSA · Interviews & documents</b><small>Interview preparation and required participant documents</small></span><span className="research-source-arrow">↗</span></a>
-       <a className="research-source-row" href="https://travel.state.gov/content/travel/en/us-visas/study/exchange.html" target="_blank" rel="noreferrer"><span className="research-source-type">GOV</span><span className="research-source-copy"><b>U.S. Department of State · Exchange Visitor Visa</b><small>Official overview of the Exchange Visitor visa category</small></span><span className="research-source-arrow">↗</span></a>
+
+export default function LandingPage() {
+  return (
+    <main className="landing-page">
+      <header className="landing-nav">
+        <Link href="/" className="landing-brand" aria-label="WAT English Quest home">
+          <span className="brand-symbol">WQ</span>
+          <span><b>WAT English Quest</b><small>YOUR ENGLISH JOURNEY</small></span>
+        </Link>
+        <nav className="landing-nav-links" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#learning-path">Learning path</a>
+        </nav>
+        <div className="landing-nav-actions">
+          <Link className="nav-login" href="/login">Log in</Link>
+          <Link className="nav-cta" href="/register">Get started <span>↗</span></Link>
+        </div>
+      </header>
+
+      <section className="landing-hero">
+        <div className="hero-copy">
+          <div className="hero-kicker"><span className="live-dot" /> YOUR NEXT CHAPTER STARTS HERE</div>
+          <h1>Speak with confidence.<br /><em>Go further.</em></h1>
+          <p className="hero-description">Build practical English for your Work & Travel USA journey — from your first introduction to your first day on the job.</p>
+          <div className="hero-actions">
+            <Link className="hero-primary" href="/register">Start learning for free <span>→</span></Link>
+            <Link className="hero-secondary" href="/login">I already have an account</Link>
+          </div>
+          <div className="hero-proof"><span className="proof-avatars"><i>K</i><i>A</i><i>J</i></span><span><b>One step at a time.</b><small>Made for your Work & Travel preparation.</small></span></div>
+        </div>
+        <div className="hero-visual" aria-label="Illustration of a travel journal and learning progress">
+          <div className="visual-sun"></div><div className="visual-orbit orbit-a"></div><div className="visual-orbit orbit-b"></div>
+          <div className="visual-sticker sticker-top">YOUR JOURNEY <b>✦</b></div>
+          <div className="travel-journal"><div className="journal-top"><span>WQ / FIELD NOTES</span><span>01 — 20</span></div><div className="journal-art"><div className="journal-sun"></div><div className="journal-hill hill-one"></div><div className="journal-hill hill-two"></div><div className="journal-road"></div></div><div className="journal-title">A new<br /><em>adventure.</em></div><div className="journal-bottom"><span>WORK & TRAVEL USA</span><b>LET&apos;S GO ↗</b></div></div>
+          <div className="floating-card floating-progress"><span className="floating-icon">✦</span><span><small>YOUR NEXT MILESTONE</small><b>English confidence</b><i><u></u></i></span></div>
+          <div className="floating-card floating-xp"><b>+120 XP</b><small>Keep it going!</small></div>
+          <div className="visual-sticker sticker-bottom">LEARN · PRACTICE · GROW</div>
+        </div>
+        <div className="hero-bottom-note"><span>SCROLL TO EXPLORE</span><span className="scroll-line"></span><span>01 / 03</span></div>
       </section>
-      <section className="research-source-group">
-       <header><span className="research-group-number">02</span><div><h4>English learning standards</h4><p>Language proficiency descriptors and assessment guidance</p></div><span className="research-group-total">02 SOURCES</span></header>
-       <a className="research-source-row" href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors" target="_blank" rel="noreferrer"><span className="research-source-type">STD</span><span className="research-source-copy"><b>Council of Europe · CEFR descriptors</b><small>Reference descriptors for language ability across CEFR levels</small></span><span className="research-source-arrow">↗</span></a>
-       <a className="research-source-row" href="https://workandtravel.oeg.co.th/global-document/doc-7-593.pdf" target="_blank" rel="noreferrer"><span className="research-source-type">PDF</span><span className="research-source-copy"><b>OEG · English proficiency guidance</b><small>Public English proficiency assessment guidance</small></span><span className="research-source-arrow">↗</span></a>
+
+      <section className="landing-trust-strip" id="learning-path">
+        <span>BUILT AROUND YOUR JOURNEY</span><b>English foundations</b><i>✳</i><b>J-1 interview practice</b><i>✳</i><b>Workplace communication</b>
       </section>
-      <section className="research-source-group">
-       <header><span className="research-group-number">03</span><div><h4>Work & Travel preparation</h4><p>Practical preparation resources and employer context</p></div><span className="research-group-total">03 SOURCES</span></header>
-       <a className="research-source-row" href="https://www.acadexthailand.com/blog/get-ready-for-work-and-travel/" target="_blank" rel="noreferrer"><span className="research-source-type">GUIDE</span><span className="research-source-copy"><b>Acadex · Work & Travel preparation</b><small>Preparation topics and practical programme advice</small></span><span className="research-source-arrow">↗</span></a>
-       <a className="research-source-row" href="https://newstepthailand.com/blog/work-and-travel-agency-thailand" target="_blank" rel="noreferrer"><span className="research-source-type">GUIDE</span><span className="research-source-copy"><b>New Step · Work & Travel programme</b><small>Programme information and participant preparation</small></span><span className="research-source-arrow">↗</span></a>
-       <a className="research-source-row" href="https://oeg.co.th/work-and-travel-usa" target="_blank" rel="noreferrer"><span className="research-source-type">INFO</span><span className="research-source-copy"><b>OEG · Work & Travel USA</b><small>Public programme and employer placement information</small></span><span className="research-source-arrow">↗</span></a>
+
+      <section className="landing-section landing-features">
+        <div className="section-intro"><span className="section-eyebrow">A CLEAR PATH FORWARD / 01</span><h2>English that moves<br /><em>with you.</em></h2><p>Not just vocabulary lists. A structured learning path designed around the moments that matter during your Work & Travel experience.</p></div>
+        <div className="feature-list">{features.map((feature) => <article className="feature-item" key={feature.number}><span className="feature-number">{feature.number}</span><span className="feature-icon">{feature.icon}</span><div><h3>{feature.title}</h3><p>{feature.copy}</p></div><span className="feature-arrow">↗</span></article>)}</div>
       </section>
-      <p className="research-disclaimer"><b>Important:</b> These references support educational content only. Programme requirements and visa procedures may change. Always confirm current details with your designated sponsor or the relevant official authority. This course is not an official government resource and does not predict hiring or visa outcomes.</p>
-     </div>
-    </div>
-   </details><footer className="page-footer">WAT English Quest · Learn honestly, communicate clearly, grow every day.</footer>
-  </section>
-  <nav className="mobile-nav">{([{id:"home",label:"Home",icon:"⌂"},{id:"visa",label:"J-1",icon:"◈"},{id:"employer",label:"Employer",icon:"▤"},{id:"skills",label:"Skills",icon:"◎"},{id:"tutor",label:"Coach",icon:"✧"}] as {id:View;label:string;icon:string}[]).map(n=><button className={view===n.id?"active":""} key={n.id} onClick={()=>{setView(n.id);setActiveChapter(null);}}><span>{n.icon}</span><small>{n.label}</small></button>)}</nav>
- </main>;
+
+      <section className="landing-how" id="how-it-works"><div className="how-heading"><span className="section-eyebrow">YOUR LEARNING RHYTHM / 02</span><h2>Small steps.<br /><em>Real progress.</em></h2></div><div className="steps-grid">{steps.map(step=><article className="step-card" key={step.n}><span>{step.n}</span><div className="step-mark">{step.n==="01"?"↗":step.n==="02"?"✳":"✦"}</div><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div></section>
+
+      <section className="landing-cta"><div><span className="section-eyebrow">READY WHEN YOU ARE</span><h2>Your next chapter<br />is waiting.</h2><p>Start building the confidence to communicate, connect and make the most of your time in the USA.</p></div><Link href="/register" className="landing-cta-button">Create your free account <span>↗</span></Link><span className="cta-decoration">WQ</span></section>
+      <footer className="landing-footer"><Link href="/" className="landing-brand"><span className="brand-symbol">WQ</span><span><b>WAT English Quest</b><small>YOUR ENGLISH JOURNEY</small></span></Link><p>Learn honestly. Communicate clearly. Grow every day.</p><div><Link href="/login">Log in</Link><Link href="/register">Create account</Link></div><small>© {new Date().getFullYear()} WAT English Quest. An independent learning platform.</small></footer>
+    </main>
+  );
 }

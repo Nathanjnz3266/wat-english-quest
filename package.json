@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "set NEXT_TEST_WASM_DIR=%CD%\\node_modules\\@next\\swc-wasm-nodejs&& next dev --webpack",
-    "build": "set NEXT_TEST_WASM_DIR=%CD%\\node_modules\\@next\\swc-wasm-nodejs&& next build --webpack",
+    "dev": "set NEXT_TEST_WASM_DIR=%CD%\\\\node_modules\\\\@next\\\\swc-wasm-nodejs&& next dev --webpack",
+    "build": "set NEXT_TEST_WASM_DIR=%CD%\\\\node_modules\\\\@next\\\\swc-wasm-nodejs&& next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "sync:watch": "node ./scripts/auto-sync.mjs",
+    "sync:start": "node ./scripts/start-auto-sync.mjs",
+    "sync:stop": "node ./scripts/stop-auto-sync.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
