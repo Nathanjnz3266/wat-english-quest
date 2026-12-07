@@ -1,0 +1,407 @@
+{
+  "researchDate": "2026-12-07",
+  "employerSources": [
+    {
+      "id": "E01",
+      "organization": "InterExchange",
+      "title": "The Job Placement Process",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/host-employees/resources/placement-process/",
+      "type": "Sponsor / employer process",
+      "use": "Employers screen applicants, conduct virtual interviews, offer positions and confirm wage and hours.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E02",
+      "organization": "InterExchange",
+      "title": "Program Options",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/host-employees/resources/program-options/",
+      "type": "Sponsor guidance",
+      "use": "Job-placement model and matching by employer requirements and applicant qualifications.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E03",
+      "organization": "InterExchange",
+      "title": "Job Placement Program",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/work-travel-usa-international-cooperator-guide/job-placement/",
+      "type": "Sponsor guide",
+      "use": "Seasonal duties, job fit, English level, flexibility, safety and cultural interaction.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E04",
+      "organization": "InterExchange",
+      "title": "How Do I Find a Job?",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/international-staff/resources/find-a-job/",
+      "type": "Participant guidance",
+      "use": "Employer matching considers experience, English skills, job type and location.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E05",
+      "organization": "InterExchange",
+      "title": "Frequently Asked Questions",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/international-staff/resources/faq/",
+      "type": "Sponsor FAQ",
+      "use": "Work hours expectations, second jobs, transport and job restrictions; confirm current offer details.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E06",
+      "organization": "InterExchange",
+      "title": "Job Placement registration / host employer",
+      "url": "https://www.interexchange.org/programs/work-travel-usa/host-employees/resources/job-placement/",
+      "type": "Employer guidance",
+      "use": "Duties, wage transparency, housing and accommodation expectations.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E07",
+      "organization": "CIEE",
+      "title": "Finding a Job",
+      "url": "https://www.ciee.org/in-the-usa/work/work-travel-usa/lets-get-started/finding-job",
+      "type": "Sponsor / participant guidance",
+      "use": "Employer interviews, research employer, punctuality, experience, questions to ask and seasonal job types.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E08",
+      "organization": "Greenheart Exchange",
+      "title": "Recruit Work and Travel Participants",
+      "url": "https://www.greenheartexchange.org/partner/summer-work-travel/",
+      "type": "Sponsor / sending partner guidance",
+      "use": "Virtual interviews, job fairs, screening English and placement in hotels, restaurants, parks, retail and campgrounds.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E09",
+      "organization": "CSB International",
+      "title": "Becoming a Program Participant",
+      "url": "https://csb-usa.com/becoming-program-participant",
+      "type": "Sponsor participant guidance",
+      "use": "Applicants may need to pass a Skype or telephone interview before job offer.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E10",
+      "organization": "CSB International",
+      "title": "Employer Resources",
+      "url": "https://www.csb-usa.com/host-resources",
+      "type": "Sponsor / host employer guidance",
+      "use": "Employer questionnaire, job offer agreement, responsibilities and job terms.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E11",
+      "organization": "Intrax Work Travel",
+      "title": "FAQ for Work Travel Host Companies in the USA",
+      "url": "https://www.intraxworktravel.com/hosts/faq",
+      "type": "Sponsor / host employer FAQ",
+      "use": "Typical roles include cashier, housekeeping, kitchen, resort, food service, ski lift and lifeguard; housing and commitment topics.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E12",
+      "organization": "New Step Thailand",
+      "title": "Work and Travel USA FAQ",
+      "url": "https://newstepthailand.com/faq",
+      "type": "Thai sending agency",
+      "use": "English screening, job types and communication requirements for customer-facing positions.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E13",
+      "organization": "New Step Thailand",
+      "title": "Work and Travel USA overview",
+      "url": "https://frontoffice.newstepthailand.com/work-and-travel-usa",
+      "type": "Thai sending agency",
+      "use": "Employer interview process, job offer details, housing, transport and sponsor coordination.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E14",
+      "organization": "OEG Thailand",
+      "title": "Mt. Olympus Theme Park and Water Park Resort – Spirit",
+      "url": "https://oeg.co.th/work-and-travel-usa/detail/62",
+      "type": "Thai agency / live employer listing",
+      "use": "Example roles, wage, housing fee, season dates and online interview format; listing is season-specific.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E15",
+      "organization": "OEG Thailand",
+      "title": "Valleyfair Enchanted Parks",
+      "url": "https://oeg.co.th/index.php/work-and-travel-usa/detail/38",
+      "type": "Thai agency / live employer listing",
+      "use": "Examples of food and beverage, lifeguard and merchandise roles with pay and placement details.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E16",
+      "organization": "University of Pennsylvania Career Services",
+      "title": "Sample Behavioural Interview Questions",
+      "url": "https://careerservices.upenn.edu/resources/sample-behavioural-interview-questions/",
+      "type": "University career resource",
+      "use": "Behavioral questions and STAR answer structure for specific examples.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E17",
+      "organization": "Harvard FAS Mignone Center",
+      "title": "Interviewing",
+      "url": "https://careerservices.fas.harvard.edu/resources/interviewing/",
+      "type": "University career resource",
+      "use": "Questions about teamwork, pressure, conflict, motivation, mistakes and employer questions.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "E18",
+      "organization": "OEG Thailand",
+      "title": "21st Street Grill",
+      "url": "https://oeg.co.th/work-and-travel-usa/detail/353",
+      "type": "Thai agency / live employer listing",
+      "use": "Example cashier/food-service duties, pay and pooled tips; verify season and availability before use.",
+      "reliability": "High",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "visaSources": [
+    {
+      "id": "V01",
+      "organization": "U.S. Department of State / BridgeUSA",
+      "title": "Summer Work Travel Program",
+      "url": "https://j1visa.state.gov/programs/summer-work-travel",
+      "type": "Official program rules",
+      "use": "SWT purpose, eligibility, job placement restrictions, employer and sponsor duties, program duration.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V02",
+      "organization": "BridgeUSA",
+      "title": "Interviews & Documents",
+      "url": "https://j1visa.state.gov/participants/how-to-apply/interviews-documents/",
+      "type": "Official government",
+      "use": "DS-2019, SEVIS registration and document requirements for J applicants.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V03",
+      "organization": "BridgeUSA",
+      "title": "Eligibility and Fees",
+      "url": "https://j1visa.state.gov/participants/how-to-apply/eligibility-and-fees/",
+      "type": "Official government",
+      "use": "English proficiency, insurance, sponsor selection and SEVIS fee process.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V04",
+      "organization": "BridgeUSA",
+      "title": "About DS-2019",
+      "url": "https://j1visa.state.gov/participants/how-to-apply/about-ds-2019/",
+      "type": "Official government",
+      "use": "DS-2019 identifies sponsor, category, program dates and cost estimate; issuance does not guarantee visa approval.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V05",
+      "organization": "BridgeUSA",
+      "title": "Common Questions",
+      "url": "https://j1visa.state.gov/basics/common-questions/",
+      "type": "Official government",
+      "use": "Sponsor role, documents, work authorization limited to approved program and J-1 basics.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V06",
+      "organization": "BridgeUSA",
+      "title": "Common Questions for Participants",
+      "url": "https://j1visa.state.gov/participants/common-questions/",
+      "type": "Official government",
+      "use": "Participant responsibilities, sponsor contact, work limitations and program support.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V07",
+      "organization": "BridgeUSA",
+      "title": "Designated Sponsor List",
+      "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/",
+      "type": "Official government database",
+      "use": "Check that the sponsor is designated for the Summer Work Travel category.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V08",
+      "organization": "BridgeUSA",
+      "title": "How to Administer a Program",
+      "url": "https://j1visa.state.gov/sponsors/how-to-administer-a-program/",
+      "type": "Official government",
+      "use": "Sponsor screening, English proficiency, pre-arrival orientation, monitoring and support.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V09",
+      "organization": "U.S. Department of State",
+      "title": "Exchange Visitor Visa",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/exchange.html",
+      "type": "Official government",
+      "use": "J visa overview, application process, DS-160, interview, documents and program sponsor steps.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V10",
+      "organization": "U.S. Department of State",
+      "title": "DS-160: Online Nonimmigrant Visa Application",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/forms/ds-160-online-nonimmigrant-visa-application.html",
+      "type": "Official government",
+      "use": "DS-160 submission, confirmation page, appointment and interview process.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V11",
+      "organization": "U.S. Department of State",
+      "title": "DS-160 Frequently Asked Questions",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/forms/ds-160-online-nonimmigrant-visa-application/ds-160-faqs.html",
+      "type": "Official government",
+      "use": "Accuracy and completeness of DS-160; correction and appointment implications.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V12",
+      "organization": "U.S. Department of State",
+      "title": "Visa Denials / INA 214(b)",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html",
+      "type": "Official government",
+      "use": "214(b) eligibility, ties and individualized consideration; not a scripted checklist.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V13",
+      "organization": "U.S. Department of State",
+      "title": "Ineligibilities and Waivers: Laws",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/waivers.html",
+      "type": "Official government / INA",
+      "use": "Text of INA 214(b) and other ineligibility provisions.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V14",
+      "organization": "U.S. Immigration and Customs Enforcement",
+      "title": "Form I-901 SEVIS Fee",
+      "url": "https://www.ice.gov/sevis/i901",
+      "type": "Official government",
+      "use": "SEVIS I-901 fee process; Summer Work/Travel has a distinct fee category; verify current amount before payment.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V15",
+      "organization": "U.S. Department of State",
+      "title": "9 FAM 402.5 – Students and Exchange Visitors",
+      "url": "https://fam.state.gov/FAM/09FAM/09FAM040205.html",
+      "type": "Official consular guidance",
+      "use": "Consular guidance on J visas, SWT eligibility, English proficiency and SEVIS fee rules.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V16",
+      "organization": "U.S. Department of State / Federal Register",
+      "title": "22 CFR Part 62 – Exchange Visitor Program",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title22-vol1/xhtml/CFR-2025-title22-vol1-chapI-subchapG.html",
+      "type": "Official regulation",
+      "use": "Sponsor obligations, participant orientation, cultural exchange, placement verification and monitoring.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V17",
+      "organization": "USCIS",
+      "title": "Exchange Visitors",
+      "url": "https://www.uscis.gov/working-united-states/students-and-exchange-visitors/exchange-visitors",
+      "type": "Official government",
+      "use": "J-1 program structure, DS-2019, RO/ARO and employment restricted to program terms.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V18",
+      "organization": "USCIS",
+      "title": "Terms and Conditions of J Exchange Visitor Status",
+      "url": "https://www.uscis.gov/policy-manual/volume-2-part-d-chapter-3",
+      "type": "Official government",
+      "use": "Admission, program dates, 30-day entry and post-program travel period, employment and reporting.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V19",
+      "organization": "BridgeUSA",
+      "title": "Adjustments and Extensions",
+      "url": "https://j1visa.state.gov/participants/current/adjustments-and-extensions/",
+      "type": "Official government",
+      "use": "30-day post-program grace period; no work during that period.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V20",
+      "organization": "BridgeUSA",
+      "title": "Summer Work Travel Resource Page",
+      "url": "https://j1visa.state.gov/summer-work-travel-resource-page/",
+      "type": "Official government",
+      "use": "SWT purpose, full-time student requirement, program break and maximum duration.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V21",
+      "organization": "U.S. Department of State",
+      "title": "Adjudicating NIV Applicants in Country of Residence (2026)",
+      "url": "https://travel.state.gov/en/newsroom/visas/2026/adjudicating-nonimmigrant-visa--niv--applicants-in-their-country.html",
+      "type": "Official government update",
+      "use": "2026 guidance on scheduling nonimmigrant interviews in country of nationality or residence.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "V22",
+      "organization": "BridgeUSA",
+      "title": "Contacts",
+      "url": "https://j1visa.state.gov/contacts/",
+      "type": "Official government",
+      "use": "J-1 questions, sponsor support and emergency/reporting contacts.",
+      "reliability": "Highest",
+      "accessed": "2026-12-07"
+    }
+  ]
+}

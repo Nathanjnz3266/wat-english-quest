@@ -1,0 +1,1 @@
+import type { Metadata } from "next"; import "./globals.css"; export const metadata: Metadata={title:"WAT English Quest | J-1 Interview English",description:"Learn English step by step for your J-1 visa and Work & Travel interviews."}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
