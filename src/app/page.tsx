@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getAuthenticatedRedirect } from "@/lib/supabase/auth-redirect";
 
 const features = [
   { number: "01", icon: "✦", title: "Build your English foundation", copy: "Start from Pre-A1 and grow step by step with practical lessons, vocabulary and guided practice." },
@@ -12,7 +14,10 @@ const steps = [
   { n: "03", title: "Track your progress", copy: "Earn XP, unlock achievements and see how far you have come." },
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const destination = await getAuthenticatedRedirect();
+  if (destination) redirect(destination);
+
   return (
     <main className="landing-page">
       <header className="landing-nav">

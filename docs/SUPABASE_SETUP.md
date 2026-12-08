@@ -46,7 +46,7 @@ values ('AUTH_USER_UUID_HERE', 'developer')
 on conflict do nothing;
 ```
 
-Do not expose a public API that lets users assign their own developer/admin role. Developer role assignment should only be performed by the project owner or a trusted server-side administrative process.
+Do not expose a public API that lets users assign their own developer/staff role. Developer role assignment should only be performed by the project owner or a trusted server-side administrative process.
 
 ## API routes
 

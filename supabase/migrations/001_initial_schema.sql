@@ -8,7 +8,7 @@ grant usage on schema app_private to authenticated;
 
 create table if not exists app_private.user_roles (
   user_id uuid not null references auth.users(id) on delete cascade,
-  role text not null check (role in ('developer','admin')),
+  role text not null check (role in ('developer','staff')),
   created_at timestamptz not null default now(),
   created_by uuid references auth.users(id) on delete set null,
   primary key (user_id, role)
@@ -27,7 +27,7 @@ as $$
   select exists (
     select 1 from app_private.user_roles r
     where r.user_id = (select auth.uid())
-      and r.role in ('developer','admin')
+      and r.role in ('developer','staff')
   );
 $$;
 revoke all on function app_private.is_staff() from public, anon;
