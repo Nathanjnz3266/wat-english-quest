@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./auth.css";
 import "./theme.css";
+import "./learning-refinement.css";
 import "./responsive.css";
-import "./microphone-practice.css";
-import "./employer-speaking-test.css";
+
+
 import ThemeInitializer from "@/components/theme-initializer";
 
 export const metadata: Metadata = {
