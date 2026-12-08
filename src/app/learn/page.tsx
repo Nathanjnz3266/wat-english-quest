@@ -194,6 +194,7 @@ export default function Home() {
     <button className="settings-back-button" onClick={()=>setView("home")}>← Back to learning overview</button>
    </section>}
    {view==="profile" && <section className="profile-page">
+    <button className="settings-back-button" onClick={()=>{setView("home");setActiveChapter(null);}}>← Back to learning overview</button>
     <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>{accountName || "Learner"}</h2><p>Track your English-learning journey, achievements and next milestones.</p></div><span className="profile-local-tag"><span/> LOCAL PROFILE</span></div>
     <div className="profile-overview-grid">
      <section className="profile-rank-card">
