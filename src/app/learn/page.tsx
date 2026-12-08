@@ -56,7 +56,8 @@ export default function Home() {
  const [progress,setProgress,ready] = useProgress();
  const [view,setView] = useState<View>("home");
  const [accountRole,setAccountRole] = useState<string>("learner");
- useEffect(()=>{let active=true;fetch("/api/account",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.role)setAccountRole(data.role);}).catch(()=>{});return()=>{active=false;};},[]);
+ const [accountName,setAccountName] = useState<string>("");
+ useEffect(()=>{let active=true;fetch("/api/account",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(!active||!data)return;if(data.role)setAccountRole(data.role);const profile=data.profile??{};setAccountName(profile.display_name||profile.username||data.user?.email?.split("@")[0]||"Learner");}).catch(()=>{});return()=>{active=false;};},[]);
  const [activeChapter,setActiveChapter] = useState<number|null>(null);
  const [feedback,setFeedback] = useState("");
  const [employerSection,setEmployerSection] = useState(1);
@@ -135,7 +136,7 @@ export default function Home() {
    </nav>
   </aside>
   <section className="main-content">
-   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":"Your learning profile"}</h1></div><div className="topbar-account-actions">{accountRole==="developer"&&<a className="role-management-shortcut" href="/manage/roles" title="Manage account roles">Role Management</a>}<LogoutButton/><button className="progress-icon-button" onClick={()=>setView("profile")} aria-label="Open My Progress" title="My Progress"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/></button></div></header>
+   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":"Your learning profile"}</h1></div><div className="topbar-account-actions"><div className="topbar-account-identity" title="Your account"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div>{accountRole==="developer"&&<a className="role-management-shortcut" href="/manage/roles" title="Manage account roles">Role Management</a>}<LogoutButton/><button className="progress-icon-button" onClick={()=>setView("profile")} aria-label="Open My Progress" title="My Progress"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/></button></div></header>
    {view==="home" && <>
     <section className="overview-welcome">
      <div className="overview-welcome-copy"><p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h2>Small steps.<br/><span>Real confidence.</span></h2><p>Build the English you need for your Work & Travel journey — one chapter at a time.</p>

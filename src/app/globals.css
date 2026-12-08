@@ -1517,6 +1517,10 @@ body::after{
 
 /* Account actions in the learning dashboard */
 .topbar-account-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.topbar-account-identity{display:flex;min-width:104px;max-width:170px;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.15}
+.topbar-account-title{max-width:100%;overflow:hidden;color:#9a795b;font-size:9px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.topbar-account-role{color:#a18c77;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.topbar-account-name{max-width:100%;overflow:hidden;color:#4a4036;font-size:11px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
 .logout-control{position:relative;display:flex;align-items:center}
 .logout-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--muted);font-size:11px;font-weight:750;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
 .logout-button svg{width:16px;height:16px}
