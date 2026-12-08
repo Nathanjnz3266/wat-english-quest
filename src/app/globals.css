@@ -1954,3 +1954,21 @@ html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,ht
 @media(max-width:520px){.employer-course .employer-lesson-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.employer-test-heading{padding:15px}.employer-test-question{padding:13px}}
 
 
+
+/* Employer chapter opens as a focused page, not an inline expansion below the chapter catalog. */
+.employer-course:has(.employer-chapter-workspace) .employer-course-hero,
+.employer-course:has(.employer-chapter-workspace) .employer-course-content { display: none; }
+.employer-course:has(.employer-chapter-workspace) .employer-chapter-workspace {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  animation: employer-chapter-enter 180ms ease-out;
+}
+.employer-chapter-back { margin: 0 0 18px; }
+@keyframes employer-chapter-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .employer-course:has(.employer-chapter-workspace) .employer-chapter-workspace { animation: none; }
+}
