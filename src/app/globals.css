@@ -1550,7 +1550,7 @@ body::after{
 .account-menu{position:relative;z-index:30}
 .account-menu>summary{list-style:none}
 .account-menu>summary::-webkit-details-marker{display:none}
-.account-menu-trigger{display:flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:44px;padding:6px 11px;border:1px solid #e5d9ca;border-radius:15px;background:linear-gradient(145deg,#fffdf9,#f1e7da);color:#76583d;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.account-menu-trigger-identity{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.15}.account-menu-trigger .topbar-account-title{font-size:9px}.account-menu-trigger .topbar-account-role{font-size:8px}.account-menu-trigger .topbar-account-name{max-width:190px;font-size:11px}.account-menu-trigger .account-menu-chevron{flex:none}
+.account-menu-trigger{display:flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:44px;padding:6px 9px;border:1px solid #e5d9ca;border-radius:15px;background:linear-gradient(145deg,#fffdf9,#f1e7da);color:#76583d;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.account-menu-trigger .account-menu-chevron{flex:none;margin-top:-3px}
 .account-menu-trigger:hover,.account-menu[open] .account-menu-trigger{transform:translateY(-1px);border-color:#cdb18f;box-shadow:0 7px 18px #76533718}
 .account-menu-trigger img{width:21px;height:21px;opacity:.8}
 .account-menu-chevron{margin-top:-5px;color:#9a8065;font-size:12px}
