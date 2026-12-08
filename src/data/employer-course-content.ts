@@ -112,6 +112,8 @@ const employerMasterLessonDetails: EmployerLessonDetail[] = [
     task: "ทำ Interview rehearsal 3 คำถามตามเวลาที่กำหนด อัดเสียงตัวเอง แล้วประเมิน 5 ด้าน: (1) ตอบตรงคำถาม (2) ใช้ข้อมูลจริง (3) มีตัวอย่างสนับสนุน (4) พูดชัดและเข้าใจง่าย (5) แสดงความเป็นมืออาชีพ จากนั้นเลือก 1 จุดที่ต้องปรับและอัดเสียงใหม่",
     sources: [
       { title: "BridgeUSA — Summer Work Travel", url: "https://j1visa.state.gov/programs/summer-work-travel/", note: "ตรวจสอบภาพรวมโครงการ เงื่อนไขตำแหน่งงาน และความรับผิดชอบของ Sponsor/นายจ้าง" },
+      { title: "CIEE — How to Prepare for a Great Interview", url: "https://www.ciee.org/in-the-usa/work/work-travel-usa/lets-get-started/finding-job", note: "แนวทางค้นคว้านายจ้าง เชื่อมประสบการณ์กับทักษะ และเตรียมคำถามถามกลับ" },
+      { title: "University of Pennsylvania — First Job Interview Preparation", url: "https://careerservices.upenn.edu/blog/2025/03/04/first-job-interview-heres-how-to-get-ready-and-stand-out/", note: "การเตรียมเรื่องเล่าจากประสบการณ์จริงและการฝึกใช้ STAR" },
       { title: "University of Southern California — Interview Preparation", url: "https://careers.usc.edu/channels/prepare-for-an-interview/", note: "แนวทางเตรียมตัวอย่างจริง 3–5 เรื่อง และใช้ STAR ตอบคำถามเชิงพฤติกรรม" },
       { title: "OSHA — Safe Work for Young Workers", url: "https://www.osha.gov/young-workers/safe-work-for-young-workers", note: "หลักความปลอดภัย การถามเมื่อไม่เข้าใจ และการรายงานสภาพการทำงานที่ไม่ปลอดภัย" },
       { title: "22 CFR § 62.32 — Summer Work Travel", url: "https://www.govinfo.gov/content/pkg/CFR-2025-title22-vol1/xhtml/CFR-2025-title22-vol1-sec62-32.html", note: "ข้อกำหนดทางการของโครงการ Summer Work Travel" },
