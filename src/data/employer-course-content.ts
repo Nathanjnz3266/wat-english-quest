@@ -9,7 +9,7 @@ export type EmployerLessonDetail = {
   sources: { title: string; url: string; note: string }[];
 };
 
-export const employerLessonDetails: EmployerLessonDetail[] = [
+const employerMasterLessonDetails: EmployerLessonDetail[] = [
   {
     subtitle: "A practical 45-minute masterclass: understand what employers are listening for, build truthful answers, prove your strengths with evidence, and communicate safely and professionally.",
     outcomes: [
@@ -116,3 +116,27 @@ export const employerLessonDetails: EmployerLessonDetail[] = [
     ]
   }
 ];
+
+const chapterSectionGroups = [[0],[1],[2],[3,4],[5],[6,7],[8]];
+const chapterSubtitles = [
+"Prepare with purpose and understand what employers expect.",
+"Introduce yourself clearly, naturally and professionally.",
+"Explain your motivation and show why the role fits you.",
+"Build truthful behavioural answers with the STAR method.",
+"Connect your strengths and transferable skills to real duties.",
+"Communicate clearly, ask for clarification and work safely.",
+"Ask thoughtful questions and complete your final rehearsal."
+];
+export const employerLessonDetails: EmployerLessonDetail[] = chapterSectionGroups.map((indexes,index) => {
+ const master=employerMasterLessonDetails[0];
+ return {...master,subtitle:chapterSubtitles[index],outcomes:[master.sections[indexes[0]].title,"Practise clear, truthful and relevant answers"],sections:indexes.map(i=>master.sections[i]),framework: { ...([
+  {name:"Prepare → Review → Clarify",steps:["Review the job offer and duties","Prepare truthful examples","Write down questions you need to clarify"]},
+  {name:"Who → What → Strength → Interest",steps:["Say who you are","Explain what you study or do","Share one relevant strength","Connect it to the role"]},
+  {name:"Interest → Reason → Contribution",steps:["State your genuine interest","Give one specific reason","Explain how you can contribute"]},
+  master.framework,
+  {name:"Duty → Skill → Evidence → Contribution",steps:["Identify an important job duty","Name the skill it requires","Give a real example","Explain how you will use it"]},
+  {name:"Listen → Clarify → Confirm → Act safely",steps:["Listen carefully","Ask when an instruction is unclear","Repeat the key steps to confirm","Follow training and safety procedures"]},
+  {name:"Ask → Thank → Rehearse → Follow up",steps:["Prepare two useful questions","Thank the interviewer","Rehearse the key answers","Record any next steps"]}
+ ][index]),sample:master.framework.sample },task:index===6?master.task:"ฝึกตอบคำถามของบทนี้ด้วยข้อมูลจริงของตัวเอง พูดให้ชัดเจน กระชับ และยกตัวอย่างที่เกี่ยวข้อง"};
+});
+
