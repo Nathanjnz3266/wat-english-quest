@@ -22,10 +22,10 @@ const employerMasterLessonDetails: EmployerLessonDetail[] = [
     ],
     sections: [
       {
-        title: "01 · Before the interview — prepare with purpose (3 min)",
-        explanation: "การเตรียมตัวที่ดีไม่ใช่การท่องคำตอบ แต่คือการรู้ข้อมูลที่จำเป็นและเตรียมตัวอย่างจริงไว้เล่า ก่อนสัมภาษณ์ให้เปิด Job Offer และจด 5 เรื่อง: ชื่อตำแหน่ง สถานที่ทำงาน หน้าที่หลัก ค่าจ้าง/ชั่วโมงตามเอกสาร และเงื่อนไขที่ยังสงสัย จากนั้นอ่านเว็บไซต์นายจ้างเพื่อเข้าใจว่าธุรกิจให้บริการอะไรและลูกค้าคือใคร เตรียมอินเทอร์เน็ต กล้อง ไมโครโฟน แสง และสถานที่เงียบ เข้าห้องก่อนเวลา 5–10 นาที วางน้ำและเอกสารไว้ใกล้มือ หากเป็นการสัมภาษณ์ออนไลน์ให้ใช้ชื่อจริง แต่งกายสุภาพ มองกล้องเวลาพูด และปิดเสียงรบกวน\n\nจำหลักสำคัญ: ข้อมูลเกี่ยวกับงานต้องตรงกับ Job Offer อย่าคาดเดาค่าแรง ชั่วโมง ที่พัก หรือหน้าที่ หากไม่แน่ใจให้จดไว้ถามผู้สัมภาษณ์หรือ Sponsor ภายหลัง",
-        example: "I reviewed the job description and prepared a few questions about the daily duties. Can you hear me clearly?",
-        thai: "ผมอ่านรายละเอียดงานและเตรียมคำถามเกี่ยวกับหน้าที่ประจำวันไว้แล้วครับ ได้ยินเสียงผมชัดเจนไหมครับ"
+        title: "01 · Get interview-ready before you speak (3 min)",
+        explanation: "ก่อนเริ่มฝึกตอบคำถาม ให้เตรียมข้อมูล 3 ส่วนให้พร้อมก่อน\n\n1) KNOW THE JOB — เปิด Job Offer แล้วไฮไลต์ 5 อย่าง: job title (ชื่อตำแหน่ง), duties (หน้าที่), work location (สถานที่ทำงาน), wage and expected hours (ค่าจ้างและชั่วโมงที่ระบุ), และ housing or other conditions (ที่พักหรือเงื่อนไขอื่น) คุณควรอธิบายได้ว่างานนี้ต้องทำอะไร โดยใช้คำง่าย ๆ ของตัวเอง\n\n2) KNOW THE EMPLOYER — เข้าเว็บไซต์หรือหน้าแนะนำของนายจ้าง ดูว่าธุรกิจทำอะไร ให้บริการใคร และตำแหน่งของคุณช่วยทีมอย่างไร จดข้อมูลจริง 2 ข้อที่เชื่อมกับเหตุผลที่คุณสมัคร ไม่ต้องจำประวัติบริษัททั้งหมด\n\n3) BE READY TO SPEAK — เตรียมสถานที่เงียบ อินเทอร์เน็ต กล้อง ไมโครโฟน แสง และเอกสารที่จำเป็น เข้าห้องออนไลน์ก่อนเวลา 5–10 นาที วาง Job Offer ไว้ใกล้มือ แล้วเตรียมตัวอย่างจริง 2 เรื่องจากการเรียน กิจกรรม หรืองานที่ผ่านมา เช่น การทำงานเป็นทีมและการแก้ปัญหา\n\nQUICK CHECK ก่อนสัมภาษณ์: ฉันบอกชื่อตำแหน่งและหน้าที่ได้ / ฉันรู้ว่านายจ้างทำธุรกิจอะไร / ฉันมีตัวอย่างจริงที่จะเล่า / ฉันรู้ว่าข้อมูลใดต้องกลับไปตรวจเอกสาร\n\nสำคัญ: อย่าเดาค่าจ้าง ชั่วโมง ที่พัก หรือหน้าที่ หากจำไม่ได้ให้บอกตามตรงและขอตรวจ Job Offer แทนการให้ข้อมูลผิด",
+        example: "I reviewed my job offer, so I understand the main duties. I also prepared two examples about teamwork and responsibility.",
+        thai: "ผมอ่าน Job Offer แล้ว จึงเข้าใจหน้าที่หลักของงาน และเตรียมตัวอย่าง 2 เรื่องเกี่ยวกับการทำงานเป็นทีมและความรับผิดชอบไว้แล้วครับ"
       },
       {
         title: "02 · Understand the employer’s point of view (5 min)",
@@ -129,7 +129,7 @@ const employerMasterLessonDetails: EmployerLessonDetail[] = [
 
 const chapterSectionGroups = [[0],[1],[2],[3,4],[5],[6,7],[8]];
 const chapterSubtitles = [
-"Prepare with purpose and understand what employers expect.",
+"Build a clear preparation plan, understand the job offer and know what the employer expects.",
 "Introduce yourself clearly, naturally and professionally.",
 "Explain your motivation and show why the role fits you.",
 "Build truthful behavioural answers with the STAR method.",
@@ -137,9 +137,46 @@ const chapterSubtitles = [
 "Communicate clearly, ask for clarification and work safely.",
 "Ask thoughtful questions and complete your final rehearsal."
 ];
+const chapterOutcomes = [
+  [
+    "Read your Job Offer and identify the role, duties, location and key conditions.",
+    "Research the employer and connect the real job requirements to your own interests.",
+    "Prepare your interview setup, useful questions and two truthful examples."
+  ],
+  [
+    "Organise your introduction into four easy-to-follow parts.",
+    "Describe your studies, experience and strengths using simple English.",
+    "Deliver a natural 30–60 second introduction without memorising a script."
+  ],
+  [
+    "Give a specific and honest reason for choosing the position.",
+    "Connect your interests and strengths to the employer and daily duties.",
+    "Explain what you hope to learn and contribute during the job."
+  ],
+  [
+    "Recognise behavioural questions and understand what they are asking.",
+    "Structure a real example with Situation, Task, Action and Result.",
+    "Explain your own actions clearly without exaggerating the outcome."
+  ],
+  [
+    "Identify the skills needed for the actual duties in your job offer.",
+    "Use examples from study, activities or previous work as evidence.",
+    "Explain how your transferable skills can support the team."
+  ],
+  [
+    "Listen for key details and ask for clarification when needed.",
+    "Respond politely to instructions, guest concerns and common work situations.",
+    "Show that you will follow training, supervisor guidance and safety rules."
+  ],
+  [
+    "Prepare relevant questions about duties, training and the work schedule.",
+    "Review your key answers for clarity, accuracy and consistency.",
+    "Finish the interview politely and understand the next steps."
+  ]
+];
 export const employerLessonDetails: EmployerLessonDetail[] = chapterSectionGroups.map((indexes,index) => {
  const master=employerMasterLessonDetails[0];
- return {...master,subtitle:chapterSubtitles[index],outcomes:[master.sections[indexes[0]].title,"Practise clear, truthful and relevant answers"],sections:(()=>{const base=indexes.map(i=>master.sections[i]);const paragraphs=base.flatMap(section=>section.explanation.split(/\n{2,}/).filter(Boolean).map((explanation,part)=>({...section,title:part===0?section.title.replace(/\s*\([^)]*min\)/,""):section.title.split(" — ")[0]+" · "+(part+1),explanation})));const vocab=master.vocabulary.slice(0,6).map(item=>({title:"Vocabulary · "+item.term,explanation:"คำศัพท์ในบทนี้: "+item.term+" หมายถึง "+item.meaning+" ฝึกใช้ในบริบทสัมภาษณ์และการทำงานจริง",example:item.example,thai:item.meaning}));const prompts=employerSections[index].prompts.map((prompt,i)=>({title:"Interview prompt · "+(i+1),explanation:"ฝึกจับประเด็นของคำถาม แล้วตอบด้วยข้อมูลจริงของตัวเองอย่างกระชับ",example:prompt,thai:"ลองตอบคำถามนี้ด้วยประโยคของตัวเอง"}));const techniques=master.framework.steps.map((step,i)=>({title:"Response technique · "+(i+1),explanation:step+" นำหลักนี้ไปใช้กับคำถามในบทนี้ โดยตอบให้ตรงประเด็นและยกตัวอย่างที่ตรวจสอบได้",example:master.framework.sample,thai:"ใช้โครงสร้างนี้เป็นแนวทาง ไม่จำเป็นต้องท่องจำ"}));const candidates=[...paragraphs,...vocab,...prompts,...techniques];return candidates.slice(0,10).map((lesson,i)=>({...lesson,title:"PAGE "+String(i+1).padStart(2,"0")+" / 10 · "+lesson.title,explanation:lesson.explanation+"\n\nการนำไปใช้จริง: เชื่อมหลักการนี้กับงานที่คุณสมัคร เลือกเหตุการณ์จริงจากการเรียน กิจกรรม หรือประสบการณ์ทำงาน แล้วอธิบายว่าคุณจะนำทักษะนี้ไปใช้ในกะงานอย่างไร หากเป็นขั้นตอนที่เกี่ยวกับความปลอดภัย ให้ทำตามการฝึกและคำสั่งของหัวหน้างานเท่านั้น."}));})(),framework: { ...([
+ return {...master,subtitle:chapterSubtitles[index],outcomes:chapterOutcomes[index],sections:(()=>{const base=indexes.map(i=>master.sections[i]);const paragraphs=base.flatMap(section=>section.explanation.split(/\n{2,}/).filter(Boolean).map((explanation,part)=>({...section,title:part===0?section.title.replace(/\s*\([^)]*min\)/,""):section.title.split(" — ")[0]+" · "+(part+1),explanation})));const vocab=master.vocabulary.slice(0,6).map(item=>({title:"Vocabulary · "+item.term,explanation:"คำศัพท์ในบทนี้: "+item.term+" หมายถึง "+item.meaning+" ฝึกใช้ในบริบทสัมภาษณ์และการทำงานจริง",example:item.example,thai:item.meaning}));const prompts=employerSections[index].prompts.map((prompt,i)=>({title:"Interview prompt · "+(i+1),explanation:"ฝึกจับประเด็นของคำถาม แล้วตอบด้วยข้อมูลจริงของตัวเองอย่างกระชับ",example:prompt,thai:"ลองตอบคำถามนี้ด้วยประโยคของตัวเอง"}));const techniques=master.framework.steps.map((step,i)=>({title:"Response technique · "+(i+1),explanation:step+" นำหลักนี้ไปใช้กับคำถามในบทนี้ โดยตอบให้ตรงประเด็นและยกตัวอย่างที่ตรวจสอบได้",example:master.framework.sample,thai:"ใช้โครงสร้างนี้เป็นแนวทาง ไม่จำเป็นต้องท่องจำ"}));const candidates=[...paragraphs,...vocab,...prompts,...techniques];return candidates.slice(0,10).map((lesson,i)=>({...lesson,title:"PAGE "+String(i+1).padStart(2,"0")+" / 10 · "+lesson.title,explanation:lesson.explanation+"\n\nการนำไปใช้จริง: เชื่อมหลักการนี้กับงานที่คุณสมัคร เลือกเหตุการณ์จริงจากการเรียน กิจกรรม หรือประสบการณ์ทำงาน แล้วอธิบายว่าคุณจะนำทักษะนี้ไปใช้ในกะงานอย่างไร หากเป็นขั้นตอนที่เกี่ยวกับความปลอดภัย ให้ทำตามการฝึกและคำสั่งของหัวหน้างานเท่านั้น."}));})(),framework: { ...([
   {name:"Prepare → Review → Clarify",steps:["Review the job offer and duties","Prepare truthful examples","Write down questions you need to clarify"]},
   {name:"Who → What → Strength → Interest",steps:["Say who you are","Explain what you study or do","Share one relevant strength","Connect it to the role"]},
   {name:"Interest → Reason → Contribution",steps:["State your genuine interest","Give one specific reason","Explain how you can contribute"]},
