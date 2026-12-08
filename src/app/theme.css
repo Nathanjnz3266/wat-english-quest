@@ -88,3 +88,132 @@ html[data-theme="forest"] .landing-page .landing-cta{background:radial-gradient(
 html[data-theme="forest"] .auth-page{background:radial-gradient(ellipse at 80% 10%,#c4d6bd88,transparent 34%),linear-gradient(135deg,#fbfdf9,#edf2e9)}
 html[data-theme="forest"] .auth-story{background:radial-gradient(ellipse at 75% 18%,#a9bf9c77,transparent 36%),linear-gradient(145deg,#34483a,#5f795f 55%,#4c5e4b)}
 html[data-theme="forest"] .auth-submit{background:linear-gradient(110deg,#4f6c55,#718b72 55%,#879b79)}
+
+
+/* Theme-aware learning widgets: keep every interactive card, tab and progress
+   surface in the active palette instead of retaining Earth Tone hard-coded colours. */
+html[data-theme] {
+  --widget-surface: var(--white);
+  --widget-surface-soft: var(--soft);
+  --widget-border: var(--line);
+  --widget-accent: var(--clay);
+  --widget-accent-soft: color-mix(in srgb, var(--clay) 12%, var(--white));
+  --widget-accent-strong: color-mix(in srgb, var(--clay) 78%, var(--ink));
+  --widget-copy: var(--ink);
+  --widget-muted: var(--muted);
+  --widget-track: color-mix(in srgb, var(--line) 72%, var(--paper));
+}
+html[data-theme] :is(.hero-card,.course-intro,.employer-course-hero,.employer-chapter-select,
+.employer-lesson-intro,.employer-test-heading,.employer-zero-start,.employer-lesson-stepper,
+.pattern-box,.tip-box,.speaking-prompt,.test-checklist>div,.gate-info,.assessment-result-panel,
+.employer-application-note,.employer-test-result) {
+  background: linear-gradient(135deg,var(--widget-accent-soft),var(--widget-surface-soft)) !important;
+  border-color: var(--widget-border) !important;
+  color: var(--widget-copy);
+}
+html[data-theme] :is(.progress-card,.stat-card,.path-card,.course-card,.skill-card,.lesson-panel,
+.exercise-panel,.module-detail,.question-bank,.tutor-intro,.chat-panel,.profile-hero,
+.profile-stats,.skill-test-card,.employer-course .module-detail,.employer-course .employer-lesson-card,
+.employer-course .employer-framework-card,.employer-course .employer-pitfalls,
+.employer-course .employer-independent-task,.employer-course .question-bank,
+.employer-course .employer-test-question,.employer-course .employer-outcome-grid>div,
+.employer-course .employer-chapter-card,.employer-chapter-card) {
+  background: var(--widget-surface) !important;
+  border-color: var(--widget-border) !important;
+  color: var(--widget-copy);
+}
+html[data-theme] :is(.employer-chapter-card.is-complete,.employer-course .employer-chapter-card.is-current) {
+  background: var(--widget-accent-soft) !important;
+  border-color: var(--widget-accent) !important;
+}
+html[data-theme] :is(.employer-course .employer-chapter-card.is-locked,.employer-chapter-card.is-locked) {
+  background: var(--widget-surface-soft) !important;
+  border-color: var(--widget-border) !important;
+}
+html[data-theme] :is(.lesson-tabs,.employer-mode-tabs,.employer-lesson-tabs,.employer-course .employer-lesson-tabs) {
+  background: var(--widget-surface-soft) !important;
+  border-color: var(--widget-border) !important;
+}
+html[data-theme] :is(.lesson-tabs button.selected,.employer-mode-tabs button.selected,
+.employer-lesson-tabs button.selected,.employer-course .employer-lesson-tabs button.selected) {
+  background: var(--widget-surface) !important;
+  color: var(--widget-accent-strong) !important;
+  border-color: var(--widget-border) !important;
+}
+html[data-theme] :is(.choice,.answer-input,.chat-input-row input,.answer-practice textarea,
+.mock-panel textarea,.assessment-panel textarea,.employer-test-options button) {
+  background: var(--widget-surface) !important;
+  color: var(--widget-copy) !important;
+  border-color: var(--widget-border) !important;
+}
+html[data-theme] :is(.choice:hover,.choice.selected-choice,.employer-test-options button.selected) {
+  background: var(--widget-accent-soft) !important;
+  border-color: var(--widget-accent) !important;
+  color: var(--widget-accent-strong) !important;
+}
+html[data-theme] :is(.primary-button,.employer-stage-complete,.settings-test-button) {
+  background: linear-gradient(110deg,var(--widget-accent-strong),var(--widget-accent)) !important;
+  color: #fff !important;
+}
+html[data-theme] :is(.back-link,.path-card b,.course-copy em,.employer-chapter-card-status,
+.employer-chapter-card-footer strong,.employer-course .employer-chapter-card-footer strong,
+.employer-course .employer-lesson-tabs button.selected,.employer-theory-label,
+.employer-application-note b,.employer-test-heading>span,.employer-test-progress b,
+.employer-course-heading .eyebrow,.employer-course-content-heading p) {
+  color: var(--widget-accent) !important;
+}
+html[data-theme] :is(.progress-icon,.stat-card>span,.path-icon,.chapter-number,.skill-icon,
+.module-item>span,.rank-emblem,.employer-chapter-card-number,.employer-course .employer-chapter-card-number,
+.employer-test-options button>span) {
+  background: var(--widget-accent-soft) !important;
+  color: var(--widget-accent-strong) !important;
+}
+html[data-theme] :is(.progress-track,.employer-course-progress-track,.employer-lesson-step-track) {
+  background: var(--widget-track) !important;
+}
+html[data-theme] :is(.progress-track div,.employer-course-progress-track span,.employer-lesson-step-track span) {
+  background: var(--widget-accent) !important;
+}
+html[data-theme] :is(.module-item.active,.rank-list>div.current) {
+  background: var(--widget-accent-soft) !important;
+  border-color: var(--widget-accent) !important;
+}
+html[data-theme] :is(.chat-bubble.assistant,.prototype-tag,.audio-button,.course-progress-badge) {
+  background: var(--widget-surface-soft) !important;
+  border-color: var(--widget-border) !important;
+  color: var(--widget-copy) !important;
+}
+html[data-theme] :is(.course-intro h2,.employer-chapter-select-head h3,.employer-course-heading h2,
+.employer-course-content-heading h3,.employer-course .module-detail>h3,
+.employer-course .employer-chapter-card>b,.employer-test-heading h3,.employer-test-question>b,
+.employer-test-result>b,.pattern-box b,.tip-box b) { color: var(--widget-copy) !important; }
+html[data-theme] :is(.course-intro p,.employer-chapter-select-head p,.employer-course-heading>p,
+.employer-course .module-detail>p,.employer-course .employer-chapter-card>p,
+.employer-course .employer-test-heading p,.employer-test-result p,.muted-copy,
+.hint-copy,.thai-copy) { color: var(--widget-muted) !important; }
+html[data-theme="midnight"] {
+  --widget-surface: #393343;
+  --widget-surface-soft: #484052;
+  --widget-border: #51485e;
+  --widget-accent: #b59bdc;
+  --widget-accent-soft: #484052;
+  --widget-accent-strong: #d4c3ed;
+  --widget-copy: #f0eaf4;
+  --widget-muted: #c1b7cb;
+  --widget-track: #51485e;
+  color-scheme: dark;
+}
+html[data-theme="midnight"] :is(.choice,.answer-input,.chat-input-row input,.answer-practice textarea,
+.mock-panel textarea,.assessment-panel textarea,.employer-test-options button) {
+  background: #302b3a !important;
+  color: #f0eaf4 !important;
+  border-color: #5b5267 !important;
+}
+html[data-theme="midnight"] :is(.lesson-tabs,.employer-mode-tabs,.employer-lesson-tabs,.employer-course .employer-lesson-tabs) {
+  background: #302b3a !important;
+}
+html[data-theme="midnight"] :is(.lesson-tabs button.selected,.employer-mode-tabs button.selected,
+.employer-lesson-tabs button.selected,.employer-course .employer-lesson-tabs button.selected) {
+  background: #51475d !important;
+  color: #f0eaf4 !important;
+}
