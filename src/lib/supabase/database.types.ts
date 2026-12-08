@@ -954,7 +954,25 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_list_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          user_id: string
+          email: string | null
+          username: string | null
+          display_name: string | null
+          role: string
+          created_at: string
+        }[]
+      }
+      admin_set_account_role: {
+        Args: { p_user_id: string; p_role: string }
+        Returns: string
+      }
+      current_account_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

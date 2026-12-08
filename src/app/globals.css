@@ -1526,3 +1526,60 @@ body::after{
 @media(max-width:820px){.topbar-account-actions{gap:7px}.logout-button{min-height:36px;padding:0 11px;font-size:10px}.logout-button svg{width:15px;height:15px}}
 @media(max-width:480px){.logout-button{gap:5px;padding:0 9px}.logout-button span{font-size:9px}.topbar-account-actions{gap:6px}}
 @media(prefers-reduced-motion:reduce){.logout-button{transition:none}.logout-button:hover:not(:disabled){transform:none}}
+
+/* Developer role management */
+.role-management-shortcut{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid #c9a783;border-radius:999px;background:linear-gradient(135deg,#fffaf4,#f2e6d8);color:#765337;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease}
+.role-management-shortcut:hover{transform:translateY(-1px);box-shadow:0 7px 18px #76533720}
+.role-admin-shell{min-height:100vh;padding:clamp(24px,5vw,64px);background:radial-gradient(ellipse at 12% 0%,#efe4d7 0,transparent 36%),linear-gradient(145deg,#f8f6f2,#f2eee8);color:#302b25}
+.role-admin-header{max-width:1120px;margin:0 auto 30px}
+.role-admin-back{display:inline-flex;margin-bottom:28px;color:#776b5d;text-decoration:none;font-size:13px;font-weight:700}
+.role-admin-kicker{display:block;color:#9b7959;font-size:10px;font-weight:850;letter-spacing:.16em}
+.role-admin-header h1{margin:10px 0 8px;font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;font-weight:800}
+.role-admin-header>p{margin:0;color:#81776b;font-size:14px}
+.role-admin-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1120px;margin:0 auto 18px}
+.role-admin-role-card,.role-admin-card{border:1px solid #e7dfd5;border-radius:20px;background:#ffffffc9;box-shadow:0 12px 35px #57452b0a}
+.role-admin-role-card{position:relative;min-height:150px;padding:20px;overflow:hidden}
+.role-admin-role-card:after{position:absolute;right:-25px;bottom:-50px;width:125px;height:125px;border:1px solid #d8c7b4;border-radius:50%;content:"";opacity:.35}
+.role-admin-role-top{display:flex;align-items:center;justify-content:space-between;color:#a09282;font-size:9px;font-weight:800;letter-spacing:.12em}
+.role-admin-role-top strong{color:#5e554b;font-size:17px;font-variant-numeric:tabular-nums}
+.role-admin-role-card h2{margin:16px 0 4px;font-size:20px;letter-spacing:-.03em}
+.role-admin-role-card p{max-width:260px;margin:0;color:#877d71;font-size:11px;line-height:1.6}
+.role-admin-role-card.role-developer{border-color:#d9c1a5;background:linear-gradient(135deg,#fffaf2,#f5eadb)}
+.role-admin-role-card.role-staff{background:linear-gradient(135deg,#fff,#f7f4ef)}
+.role-admin-top-role{display:inline-flex;margin-top:10px;padding:4px 8px;border-radius:999px;background:#ead8c1;color:#775635;font-size:8px;font-weight:900;letter-spacing:.1em}
+.role-admin-card{max-width:1120px;margin:0 auto;padding:clamp(18px,3vw,30px)}
+.role-admin-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+.role-admin-section-head h2{margin:7px 0 4px;font-size:23px;letter-spacing:-.035em}
+.role-admin-section-head p{margin:0;color:#887f74;font-size:12px}
+.role-admin-refresh,.role-admin-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid #e4dbd0;border-radius:999px;background:#fff;color:#65594c;font-size:11px;font-weight:750;text-decoration:none;cursor:pointer}
+.role-admin-refresh:disabled{opacity:.5;cursor:wait}
+.role-admin-search{display:flex;align-items:center;gap:10px;max-width:440px;height:44px;margin-bottom:18px;padding:0 14px;border:1px solid #e9e1d7;border-radius:12px;background:#fff;color:#9a8d7e}
+.role-admin-search span{font-size:20px}
+.role-admin-search input{width:100%;border:0;outline:0;background:transparent;color:#40382f;font:inherit;font-size:12px}
+.role-admin-message{margin:0 0 14px;padding:10px 13px;border-radius:10px;font-size:12px}
+.role-admin-message.error{background:#fff0ec;color:#a24d38}
+.role-admin-message.success{background:#edf6ed;color:#3f7047}
+.role-admin-table-wrap{overflow-x:auto}
+.role-admin-table{width:100%;border-collapse:collapse;text-align:left}
+.role-admin-table th{padding:12px 10px;border-bottom:1px solid #eee7de;color:#9a8d7e;font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.role-admin-table td{padding:14px 10px;border-bottom:1px solid #f0ebe5;color:#5b5146;font-size:12px;white-space:nowrap}
+.role-admin-identity{display:flex;align-items:center;gap:10px;min-width:170px}
+.role-admin-avatar{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;border-radius:11px;background:#eee4d8;color:#795b3e;font-size:12px;font-weight:850}
+.role-admin-identity strong,.role-admin-identity small{display:block}
+.role-admin-identity strong{max-width:200px;overflow:hidden;color:#40382f;text-overflow:ellipsis;font-size:12px}
+.role-admin-identity small{margin-top:3px;color:#9a8e80;font-size:10px}
+.role-admin-email{color:#84796d!important}
+.role-admin-badge{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:850}
+.role-badge-developer{background:#f2e3d0;color:#835b32}
+.role-badge-staff{background:#ece9e3;color:#6b6258}
+.role-badge-learner{background:#edf0ec;color:#66715f}
+.role-admin-table select{min-width:125px;height:35px;padding:0 10px;border:1px solid #e7dfd5;border-radius:9px;background:#fff;color:#51473c;font:inherit;font-size:11px}
+.role-admin-save{min-width:65px;height:34px;padding:0 12px;border:0;border-radius:9px;background:#6d5944;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.role-admin-save:disabled{background:#e9e4dd;color:#a59a8d;cursor:not-allowed}
+.role-admin-empty{padding:38px 12px;color:#988d80;text-align:center;font-size:12px}
+.role-admin-denied{max-width:560px;margin:12vh auto;text-align:center}
+.role-admin-denied h1{margin:12px 0;font-size:30px}
+.role-admin-denied p{margin-bottom:22px;color:#84796d;font-size:13px}
+.role-admin-footer{max-width:1120px;margin:16px auto 0;color:#9b9185;font-size:10px;text-align:center}
+@media(max-width:760px){.role-admin-role-grid{grid-template-columns:1fr}.role-admin-role-card{min-height:120px}.role-admin-section-head{align-items:flex-start}.role-admin-table{min-width:760px}.role-admin-shell{padding:22px 14px}.role-management-shortcut{min-height:34px;padding:0 10px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.role-management-shortcut{transition:none}.role-management-shortcut:hover{transform:none}}

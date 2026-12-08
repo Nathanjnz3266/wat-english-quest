@@ -28,7 +28,12 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json({ user: { id: user.id, email: user.email }, profile });
+    const { data: role, error: roleError } = await supabase.rpc("current_account_role");
+    if (roleError) {
+      return NextResponse.json({ error: "Unable to load account role." }, { status: 500 });
+    }
+
+    return NextResponse.json({ user: { id: user.id, email: user.email }, profile, role: role ?? "learner" });
   } catch {
     return NextResponse.json(
       { error: "Supabase is not configured or unavailable." },
