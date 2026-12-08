@@ -9,7 +9,7 @@ import { employerQuestionBank, visaQuestionBank } from "../../data/interview-que
 import researchSources from "../../data/research-sources.json";
 import { rolePractice, workplaceScenarios } from "../../data/employer-scenarios";
 
-type View = "home" | "visa" | "employer" | "skills" | "tutor" | "profile" | "research" | "settings";
+type View = "home" | "courses" | "visa" | "employer" | "skills" | "tutor" | "profile" | "research" | "settings";
 type Skill = "reading" | "listening" | "speaking";
 type Message = { role: "assistant" | "user"; text: string };
 type SkillQuestion = { q:string; a?:string[]; correct?:number; why?:string; audio?:string; rubric?:string };
@@ -145,15 +145,9 @@ export default function Home() {
     <button onClick={()=>{setView("home");setActiveChapter(null);}} className={view==="home"?"nav-link active":"nav-link"} aria-current={view==="home"?"page":undefined}>
      <span className="nav-icon">⌂</span><span className="nav-copy">Overview</span><span className="nav-indicator" aria-hidden="true"></span>
     </button>
-    <details className="course-nav-group" open={view==="visa"||view==="employer"}>
-     <summary className={(view==="visa"||view==="employer")?"nav-link course-nav-trigger active":"nav-link course-nav-trigger"}>
-      <span className="nav-icon">▤</span><span className="nav-copy"><b>Course</b><small>2 learning tracks</small></span><span className="course-chevron" aria-hidden="true">⌄</span>
-     </summary>
-     <div className="course-subnav">
-      <button onClick={()=>{setView("visa");setActiveChapter(null);}} className={view==="visa"?"course-subnav-link active":"course-subnav-link"} aria-current={view==="visa"?"page":undefined}><span className="course-subnav-dot"></span><span>J-1 Visa</span><small>3 months</small></button>
-      <button onClick={()=>{setView("employer");setActiveChapter(null);}} className={view==="employer"?"course-subnav-link active":"course-subnav-link"} aria-current={view==="employer"?"page":undefined}><span className="course-subnav-dot"></span><span>Employer</span><small>6 hours</small></button>
-     </div>
-    </details>
+    <button onClick={()=>{setView("courses");setActiveChapter(null);}} className={view==="courses"?"nav-link active":"nav-link"} aria-current={view==="courses"?"page":undefined}>
+     <span className="nav-icon">▤</span><span className="nav-copy">Course</span><span className="nav-indicator" aria-hidden="true"></span>
+    </button>
     <button onClick={()=>{setView("skills");setActiveChapter(null);}} className={view==="skills"?"nav-link active":"nav-link"} aria-current={view==="skills"?"page":undefined}>
      <span className="nav-icon">◎</span><span className="nav-copy">Skill assessments</span><span className="nav-indicator" aria-hidden="true"></span>
     </button>
@@ -164,7 +158,26 @@ export default function Home() {
    <div className="sidebar-bottom-note"><span className="sidebar-bottom-mark">WQ</span><span><b>YOUR WAT JOURNEY</b><small>Build confidence. Go further.</small></span></div>
   </aside>
   <section className="main-content">
-   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":view==="settings"?"App settings":"Your learning profile"}</h1></div><div className="topbar-account-actions"><div className="topbar-account-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div><details className="account-menu"><summary className="account-menu-trigger" aria-label="Open account menu" title="Account menu"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/><span className="account-menu-chevron">⌄</span></summary><div className="account-menu-panel"><button type="button" onClick={e=>{setView("profile");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>◉</span> My profile</button><button type="button" onClick={e=>{setView("settings");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>⚙</span> App settings</button>{accountRole==="developer"&&<a href="/manage/roles"><span>♙</span> Role management</a>}<div className="account-menu-divider"/><LogoutButton/></div></details></div></header>
+   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="courses"?"All courses":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":view==="settings"?"App settings":"Your learning profile"}</h1></div><div className="topbar-account-actions"><div className="topbar-account-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div><details className="account-menu"><summary className="account-menu-trigger" aria-label="Open account menu" title="Account menu"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/><span className="account-menu-chevron">⌄</span></summary><div className="account-menu-panel"><button type="button" onClick={e=>{setView("profile");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>◉</span> My profile</button><button type="button" onClick={e=>{setView("settings");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>⚙</span> App settings</button>{accountRole==="developer"&&<a href="/manage/roles"><span>♙</span> Role management</a>}<div className="account-menu-divider"/><LogoutButton/></div></details></div></header>
+   {view==="courses" && <section className="course-catalog">
+    <div className="course-catalog-intro"><p className="eyebrow">YOUR LEARNING LIBRARY</p><h2>Choose your next learning path</h2><p>Explore every course in one place and continue building confidence for your Work & Travel journey.</p></div>
+    <div className="course-catalog-grid">
+     <button className="course-catalog-card course-catalog-j1" onClick={()=>{setView("visa");setActiveChapter(null);}}>
+      <div className="course-catalog-top"><span className="course-catalog-symbol">✦</span><span className="course-catalog-tag">12-WEEK COURSE</span></div>
+      <div className="course-catalog-content"><span className="course-catalog-kicker">FOUNDATION TO INTERVIEW READY</span><h3>J-1 Visa Interview English</h3><p>Build everyday English, introduce your story, understand the J-1 program and practise confident visa interview answers.</p>
+       <div className="course-catalog-meta"><span>20 chapters</span><span>·</span><span>3 months</span><span className="course-catalog-progress">{completed.length}/20 completed</span></div>
+       <div className="course-catalog-track"><span style={{width:totalProgress+"%"}}/></div><span className="course-catalog-action">Explore course <b>→</b></span>
+      </div>
+     </button>
+     <button className="course-catalog-card course-catalog-employer" onClick={()=>{setView("employer");setActiveChapter(null);}}>
+      <div className="course-catalog-top"><span className="course-catalog-symbol">⌁</span><span className="course-catalog-tag">6-HOUR INTENSIVE</span></div>
+      <div className="course-catalog-content"><span className="course-catalog-kicker">WORKPLACE COMMUNICATION</span><h3>Employer Interview & Workplace English</h3><p>Practise common employer questions, useful workplace phrases, job scenarios and realistic interview conversations.</p>
+       <div className="course-catalog-meta"><span>7 chapters</span><span>·</span><span>6 hours</span><span className="course-catalog-progress">{progress.employerCompleted.length}/7 completed</span></div>
+       <div className="course-catalog-track"><span style={{width:(progress.employerCompleted.length/7*100)+"%"}}/></div><span className="course-catalog-action">Explore course <b>→</b></span>
+      </div>
+     </button>
+    </div>
+   </section>}
    {view==="home" && <>
     <section className="overview-welcome">
      <div className="overview-welcome-copy"><p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h2>Small steps.<br/><span>Real confidence.</span></h2><p>Build the English you need for your Work & Travel journey — one chapter at a time.</p>
@@ -286,13 +299,7 @@ export default function Home() {
   </section>
   <nav className="mobile-nav" aria-label="Mobile navigation">
    <button className={view==="home"?"active":""} onClick={()=>{setView("home");setActiveChapter(null);}}><span>⌂</span><small>Home</small></button>
-   <details className="mobile-course-menu">
-    <summary className={(view==="visa"||view==="employer")?"active":""}><span>▤</span><small>Course</small></summary>
-    <div className="mobile-course-popover">
-     <button className={view==="visa"?"active":""} onClick={e=>{setView("visa");setActiveChapter(null);e.currentTarget.closest("details")?.removeAttribute("open");}}>J-1 Visa <small>3 months</small></button>
-     <button className={view==="employer"?"active":""} onClick={e=>{setView("employer");setActiveChapter(null);e.currentTarget.closest("details")?.removeAttribute("open");}}>Employer <small>6 hours</small></button>
-    </div>
-   </details>
+   <button className={view==="courses"?"active":""} onClick={()=>{setView("courses");setActiveChapter(null);}}><span>▤</span><small>Course</small></button>
    <button className={view==="skills"?"active":""} onClick={()=>{setView("skills");setActiveChapter(null);}}><span>◎</span><small>Skills</small></button>
    <button className={view==="research"?"active":""} onClick={()=>{setView("research");setActiveChapter(null);}}><span>⌕</span><small>Research</small></button>
    <button className={view==="profile"?"active":""} onClick={()=>{setView("profile");setActiveChapter(null);}}><span>◉</span><small>Profile</small></button>
