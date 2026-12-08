@@ -1959,9 +1959,10 @@ html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,ht
 .employer-course:has(.employer-chapter-workspace) .employer-course-hero,
 .employer-course:has(.employer-chapter-workspace) .employer-course-content { display: none; }
 .employer-course:has(.employer-chapter-workspace) .employer-chapter-workspace {
+  /* Match the full course content width instead of creating oversized side gutters. */
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   animation: employer-chapter-enter 180ms ease-out;
 }
 .employer-chapter-back { margin: 0 0 18px; }
