@@ -4,6 +4,7 @@ import "./auth.css";
 import "./theme.css";
 import "./responsive.css";
 import "./microphone-practice.css";
+import "./employer-speaking-test.css";
 import ThemeInitializer from "@/components/theme-initializer";
 
 export const metadata: Metadata = {
