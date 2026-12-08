@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import Image from "next/image";
 import { chapters, employer29, employerSections, rankBands, skillGates, skillTests } from "../../data/course";
 import ChapterLearningFlow from "../../components/chapter-learning-flow";
@@ -43,18 +43,18 @@ const rankFor = (score:number) => rankBands.find(x => score >= x.min && score <=
 const speak = (text:string) => { if (typeof window !== "undefined" && "speechSynthesis" in window) { window.speechSynthesis.cancel(); let rate=0.88; try { const settings=JSON.parse(localStorage.getItem("wat-quest-settings-v1")||"{}"); if(typeof settings.speechRate==="number") rate=settings.speechRate; } catch {} const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "en-US"; utterance.rate = rate; window.speechSynthesis.speak(utterance); } };
 function useProgress() {
  const [progress,setProgressState] = useState<Progress>(initial);
- const setProgress:Dispatch<SetStateAction<Progress>>=(action)=>setProgressState(prev=>awardEligibleAchievements(typeof action==="function"?(action as (p:Progress)=>Progress)(prev):action));
+ const setProgress=useCallback<Dispatch<SetStateAction<Progress>>>((action)=>setProgressState(prev=>awardEligibleAchievements(typeof action==="function"?(action as (p:Progress)=>Progress)(prev):action)),[]);
  const [ready,setReady] = useState(false);
  // Hydrate browser-only progress after the first render to avoid server/client markup mismatch.
  // eslint-disable-next-line react-hooks/set-state-in-effect
- useEffect(()=>{ try { const raw=localStorage.getItem("wat-quest-progress-v2"); if(raw) { const saved=JSON.parse(raw); const merged={...initial,...saved}; merged.correctAnswers=Number(merged.correctAnswers)||0; merged.wrongAnswers=Number(merged.wrongAnswers)||0; merged.achievements=Array.isArray(merged.achievements)?merged.achievements:[]; merged.equippedTitleId=merged.equippedTitleId??null; if(!saved.chapterScores) merged.chapterScores=Object.fromEntries((saved.completed??[]).map((index:number)=>[index+1,100])); setProgress(merged); } } catch {} setReady(true); },[]);
+ useEffect(()=>{ try { const raw=localStorage.getItem("wat-quest-progress-v2"); if(raw) { const saved=JSON.parse(raw); const merged={...initial,...saved}; merged.correctAnswers=Number(merged.correctAnswers)||0; merged.wrongAnswers=Number(merged.wrongAnswers)||0; merged.achievements=Array.isArray(merged.achievements)?merged.achievements:[]; merged.equippedTitleId=merged.equippedTitleId??null; if(!saved.chapterScores) merged.chapterScores=Object.fromEntries((saved.completed??[]).map((index:number)=>[index+1,100])); setProgress(merged); } } catch {} setReady(true); },[setProgress]);
  useEffect(()=>{ if(ready) localStorage.setItem("wat-quest-progress-v2",JSON.stringify(progress)); },[progress,ready]);
- useEffect(()=>{ if(!ready) return; const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setProgress(p=>({...p,minutes:p.minutes+1}));},60000); return ()=>window.clearInterval(timer); },[ready]);
  return [progress,setProgress,ready] as const;
 }
 export default function Home() {
  const [progress,setProgress,ready] = useProgress();
  const [view,setView] = useState<View>("home");
+ useEffect(()=>{if(!ready||(view!=="visa"&&view!=="employer"))return;const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setProgress(p=>({...p,minutes:p.minutes+1}));},60000);return()=>window.clearInterval(timer);},[ready,view,setProgress]);
  const [accountRole,setAccountRole] = useState<string>("learner");
  const [accountName,setAccountName] = useState<string>("");
  const [speechRate,setSpeechRate] = useState(0.88);
@@ -142,7 +142,7 @@ export default function Home() {
    </nav>
   </aside>
   <section className="main-content">
-   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":view==="settings"?"App settings":"Your learning profile"}</h1></div><div className="topbar-account-actions"><details className="account-menu"><summary className="account-menu-trigger" aria-label="Open account menu" title="Account menu"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/><span className="account-menu-chevron">⌄</span></summary><div className="account-menu-panel"><div className="account-menu-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div><button type="button" onClick={e=>{setView("profile");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>◉</span> My profile</button><button type="button" onClick={e=>{setView("settings");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>⚙</span> App settings</button>{accountRole==="developer"&&<a href="/manage/roles"><span>♙</span> Role management</a>}<div className="account-menu-divider"/><LogoutButton/></div></details></div></header>
+   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":view==="settings"?"App settings":"Your learning profile"}</h1></div><div className="topbar-account-actions"><details className="account-menu"><summary className="account-menu-trigger" aria-label="Open account menu" title="Account menu"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/><span className="account-menu-trigger-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></span><span className="account-menu-chevron">⌄</span></summary><div className="account-menu-panel"><div className="account-menu-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div><button type="button" onClick={e=>{setView("profile");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>◉</span> My profile</button><button type="button" onClick={e=>{setView("settings");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>⚙</span> App settings</button>{accountRole==="developer"&&<a href="/manage/roles"><span>♙</span> Role management</a>}<div className="account-menu-divider"/><LogoutButton/></div></details></div></header>
    {view==="home" && <>
     <section className="overview-welcome">
      <div className="overview-welcome-copy"><p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h2>Small steps.<br/><span>Real confidence.</span></h2><p>Build the English you need for your Work & Travel journey — one chapter at a time.</p>
@@ -195,7 +195,7 @@ export default function Home() {
    </section>}
    {view==="profile" && <section className="profile-page">
     <button className="settings-back-button" onClick={()=>{setView("home");setActiveChapter(null);}}>← Back to learning overview</button>
-    <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>{accountName || "Learner"}</h2><p>Track your English-learning journey, achievements and next milestones.</p></div><span className="profile-local-tag"><span/> LOCAL PROFILE</span></div>
+    <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>{accountName || "Learner"}</h2><p>Track your English-learning journey, achievements and next milestones.</p></div></div>
     <div className="profile-overview-grid">
      <section className="profile-rank-card">
       <div className="profile-rank-card-top"><span className="profile-rank-icon">✦</span><span className="profile-rank-kicker">YOUR CURRENT RANK</span><span className="profile-rank-index">RANK {rankBands.findIndex(r=>r.name===currentRank.name)+1} / {rankBands.length}</span></div>
@@ -203,6 +203,10 @@ export default function Home() {
       <div className="profile-rank-progress-head"><span>Skill assessment progress</span><b>{Math.round(assessmentLevelScore)} / 100</b></div>
       <div className="profile-rank-progress"><span style={{width:Math.min(100,Math.max(0,assessmentLevelScore))+"%"}}/></div>
       <div className="profile-rank-foot"><span>Based on your completed skill assessments</span><strong>⚡ {progress.xp.toLocaleString()} XP earned</strong></div>
+      <div className="profile-rank-ladder">
+       <div className="profile-rank-ladder-heading"><span>CEFR-INSPIRED RANK PATH</span><small>{rankBands.length} learning stages</small></div>
+       <div className="profile-rank-ladder-track">{rankBands.map((r,index)=>{const active=r.name===currentRank.name;const passed=index<rankBands.findIndex(x=>x.name===currentRank.name);return <div className={"profile-rank-ladder-step "+(active?"active ": "")+(passed?"passed":"")} key={r.name} title={r.desc}><span className="profile-rank-ladder-marker">{passed?"✓":String(index+1).padStart(2,"0")}</span><b>{r.name}</b><small>{r.level}</small></div>})}</div>
+      </div>
      </section>
      <section className="profile-stats-panel"><div className="profile-section-title"><div><p className="eyebrow">YOUR ACTIVITY</p><h3>Learning at a glance</h3></div><span className="profile-stat-count">4 KEY METRICS</span></div>
       <div className="profile-stats profile-stats-four">
@@ -214,9 +218,7 @@ export default function Home() {
      </section>
     </div>
     <section className="profile-achievements"><div className="profile-section-title"><div><p className="eyebrow">MILESTONES & REWARDS</p><h3>Achievements</h3><p>Complete learning challenges to unlock badges and collectible account titles.</p></div><span className="profile-rank-summary">{earnedAchievements.length} / {achievementDefinitions.length} unlocked</span></div><div className="profile-achievement-grid">{achievementDefinitions.map(a=>{const unlocked=progress.achievements.includes(a.id);const equipped=progress.equippedTitleId===a.id;return <article className={"profile-achievement-card "+(unlocked?"unlocked":"locked")} key={a.id}><div className="profile-achievement-top"><span className="profile-achievement-icon">{unlocked?"✦":"◇"}</span><span className="profile-achievement-state">{unlocked?"UNLOCKED":"LOCKED"}</span></div><h4>{a.name}</h4><p>{a.description}</p><div className="profile-achievement-title"><small>REWARD TITLE</small><b>{a.title}</b></div>{unlocked&&<button className={"profile-title-button "+(equipped?"equipped":"")} onClick={()=>setProgress(p=>({...p,equippedTitleId:equipped?null:a.id}))}>{equipped?"✓ Equipped":"Equip title"}</button>}</article>})}</div></section>
-    <section className="profile-rank-roadmap"><div className="profile-section-title"><div><p className="eyebrow">YOUR GROWTH PATH</p><h3>CEFR-inspired learning ranks</h3><p>Keep practising to unlock the next stage of your English journey.</p></div><span className="profile-rank-summary">{rankBands.findIndex(r=>r.name===currentRank.name)+1} of {rankBands.length} ranks</span></div>
-     <div className="profile-rank-steps">{rankBands.map((r,index)=>{const active=r.name===currentRank.name;const passed=index<rankBands.findIndex(x=>x.name===currentRank.name);return <div className={"profile-rank-step "+(active?"active ":"")+(passed?"passed":"")} key={r.name}><span className="profile-step-marker">{passed?"✓":String(index+1).padStart(2,"0")}</span><div className="profile-step-copy"><div><b>{r.name}</b><span>{r.level}</span></div><small>{r.desc}</small></div>{active&&<em>YOU ARE HERE</em>}</div>})}</div>
-    </section>
+
     <div className="profile-bottom-row"><p className="readiness-note">Interview Readiness is a learning rubric based on course progress (40%), Employer chapters (25%) and skill assessments (35%). It is not a hiring or visa probability.</p><button className="profile-reset-button" onClick={()=>{if(confirm("Reset all local learning progress? This cannot be undone.")){setProgress(initial);setActiveChapter(null);setView("home");}}}>Reset local progress</button></div>
    </section>}
    <details className="research-details">
