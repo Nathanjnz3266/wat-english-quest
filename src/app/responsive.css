@@ -1,0 +1,57 @@
+
+/* Responsive application shell and learning surfaces */
+@media(max-width:1100px){
+ .sidebar{width:220px;padding:24px 14px}.main-content{width:calc(100% - 220px);margin-left:220px;padding:24px 22px}
+ .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .hero-card,.progress-card{min-height:190px}
+ .topbar{gap:12px}.page-heading h1{font-size:23px}
+ .course-grid,.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-overview-grid,.profile-layout,.tutor-layout{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .sidebar{position:fixed;inset:auto 0 0;z-index:80;width:100%;height:auto;min-height:0;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border:0;border-top:1px solid var(--line);background:#fffdf8f2;box-shadow:0 -8px 28px #3c302010;backdrop-filter:blur(16px)}
+ .sidebar>.brand,.sidebar-section-heading,.sidebar-bottom-note{display:none}
+ .side-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .nav-link{display:flex;min-width:0;min-height:54px;flex-direction:column;justify-content:center;gap:4px;padding:6px 3px;border-radius:10px;font-size:9px;text-align:center}
+ .nav-link span{width:auto;text-align:center}.nav-link .nav-icon{font-size:18px;line-height:1.1}.nav-link .nav-copy{max-width:100%;overflow:hidden;font-size:9px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+ .main-content{width:100%;margin:0;padding:18px 16px calc(94px + env(safe-area-inset-bottom))}
+ .topbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+ .mobile-brand{display:flex;align-items:center;gap:9px;order:0;width:calc(100% - 62px);font-size:12px}
+ .mobile-brand .brand-mark{width:34px;height:34px;border-radius:11px}
+ .page-heading{order:2;width:100%}.page-heading .eyebrow{margin-bottom:5px;font-size:8px}.page-heading h1{font-size:21px}
+ .topbar-account-actions{order:1;margin-left:auto}.topbar-account-identity{display:none}
+ .topbar-account-actions .account-menu-trigger{width:42px;height:42px}
+ .hero-grid{grid-template-columns:1fr;gap:12px}.hero-card,.progress-card{min-height:0;padding:20px;border-radius:18px}
+ .hero-card h2{font-size:27px}.hero-card>p:not(.eyebrow){font-size:12px}
+ .progress-numbers strong{font-size:36px}
+ .stats-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+ .stat-card{min-width:0;gap:9px;padding:12px}.stat-card>span{width:32px;height:32px;flex:0 0 32px}.stat-card b{font-size:14px}.stat-card small{font-size:9px}
+ .section-heading{align-items:flex-start;flex-direction:column;gap:7px}.section-heading h2{font-size:18px}
+ .path-grid,.course-grid{grid-template-columns:1fr;gap:9px}.path-card{padding:15px}.course-card{min-width:0}
+ .course-intro{align-items:flex-start;flex-direction:column;padding:19px}.course-intro h2{font-size:22px}
+ .month-grid{grid-template-columns:1fr;gap:8px}.month-card{padding:13px}
+ .lesson-heading{flex-direction:column}.lesson-heading h2{font-size:22px}
+ .lesson-columns,.employer-layout,.tutor-layout,.profile-layout{grid-template-columns:1fr}
+ .skill-test-grid{grid-template-columns:1fr}.rank-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chat-panel{min-height:360px}.lesson-tabs,.employer-mode-tabs{gap:4px}
+ .app-settings-page{grid-template-columns:1fr;gap:12px}.settings-intro,.settings-info-card{grid-column:auto}.settings-intro{padding:19px}.settings-card{padding:18px}
+ .profile-overview-grid{grid-template-columns:1fr}.profile-rank-card{padding:18px}
+ .account-menu-panel{right:0;left:auto;max-width:calc(100vw - 24px)}
+ .course-catalog-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ .main-content{padding-right:12px;padding-left:12px}
+ .mobile-brand{font-size:11px}.page-heading h1{font-size:19px}
+ .stats-row{gap:7px}.stat-card{padding:10px}.stat-card>span{width:29px;height:29px;flex-basis:29px}
+ .stat-card b{font-size:13px}.stat-card small{font-size:8px}
+ .hero-card h2{font-size:24px}
+ .path-card{gap:11px;padding:13px}.path-icon{width:36px;height:36px}
+ .lesson-panel,.exercise-panel,.module-detail,.question-bank,.tutor-intro,.chat-panel{padding:15px}
+ .rank-list{grid-template-columns:1fr 1fr}
+ .settings-intro{gap:12px}.settings-icon{width:42px;height:42px;flex-basis:42px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.nav-link,.theme-option{transition:none!important}}
+html[data-theme="midnight"] .sidebar{background:#302b3a}
+html[data-theme="midnight"] .nav-link.active{background:#484052;color:#f0eaf4}
+html[data-theme="midnight"] .main-content .stat-card,html[data-theme="midnight"] .main-content .course-card,html[data-theme="midnight"] .main-content .path-card{background:#393343;border-color:#51485e;color:#f0eaf4}
