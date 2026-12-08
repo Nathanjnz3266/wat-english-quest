@@ -217,3 +217,114 @@ html[data-theme="midnight"] :is(.lesson-tabs button.selected,.employer-mode-tabs
   background: #51475d !important;
   color: #f0eaf4 !important;
 }
+
+
+/* Consistent theme tokens for all learning widgets and interactive surfaces. */
+html[data-theme] {
+  --widget-shadow: color-mix(in srgb, var(--ink) 7%, transparent);
+  --widget-focus: color-mix(in srgb, var(--clay) 32%, transparent);
+  --widget-success: color-mix(in srgb, var(--sage) 18%, var(--white));
+  --widget-success-ink: color-mix(in srgb, var(--sage) 82%, var(--ink));
+  --widget-danger: #b95f56;
+}
+html[data-theme] :is(
+  .speaking-test-card,.speaking-question,.speaking-feedback,.speaking-finish,
+  .speaking-error,.speaking-notice,.employer-test-question,.employer-test-result,
+  .employer-lesson-card,.employer-framework-card,.employer-pitfalls,
+  .employer-independent-task,.employer-outcome-grid>div,.employer-example,
+  .employer-vocabulary-grid article,.employer-quick-question-bank article,
+  .research-answer,.employer-research-sources,.employer-lesson-stepper,
+  .test-checklist,.assessment-panel,.mock-panel,.tutor-intro,.chat-panel
+) {
+  color: var(--widget-copy);
+  border-color: var(--widget-border);
+  box-shadow: 0 5px 18px var(--widget-shadow);
+}
+html[data-theme] :is(
+  .speaking-recorder,.speaking-model-answer,.speaking-rubric>div,
+  .speaking-listen,.employer-test-explanation,.employer-zero-start ol,
+  .employer-example,.employer-vocab-context,.employer-quick-question-bank,
+  .research-answer blockquote,.gate-info,.pattern-box,.tip-box
+) {
+  background: var(--widget-surface-soft);
+  color: var(--widget-copy);
+  border-color: var(--widget-border);
+}
+html[data-theme] :is(
+  .speaking-test-eyebrow,.speaking-question>span,.speaking-score strong,
+  .speaking-finish>span,.employer-theory-label,.employer-application-note b,
+  .employer-test-heading>span,.employer-test-progress b,
+  .employer-chapter-card-status,.employer-chapter-card-footer strong,
+  .employer-vocab-context,.employer-course-heading .eyebrow,
+  .employer-course-content-heading p
+) { color: var(--widget-accent) !important; }
+html[data-theme] :is(
+  .speaking-question p,.speaking-question small,.speaking-test-header p,
+  .speaking-count small,.speaking-recorder-top>div,.speaking-privacy,
+  .speaking-finish p,.speaking-feedback-columns ul,
+  .employer-lesson-card p,.employer-framework-card p,
+  .employer-pitfalls li,.employer-independent-task p,
+  .employer-vocabulary-grid article small,.employer-vocabulary-grid article span,
+  .employer-example span,.employer-example small
+) { color: var(--widget-muted); }
+html[data-theme] :is(
+  .speaking-question-nav button,.speaking-secondary,.speaking-listen,
+  .speaking-recorder textarea,.speaking-feedback-columns>div,
+  .employer-test-options button,.employer-lesson-tabs button,
+  .employer-mode-tabs button,.employer-test-question input,
+  .employer-test-question textarea,.employer-lesson-card input,
+  .employer-lesson-card textarea
+) {
+  background: var(--widget-surface);
+  color: var(--widget-copy);
+  border-color: var(--widget-border);
+}
+html[data-theme] :is(
+  .speaking-primary,.speaking-submit,.employer-stage-complete,
+  .employer-test-options button.selected,.employer-lesson-tabs button.selected,
+  .employer-mode-tabs button.selected
+) {
+  background: linear-gradient(110deg,var(--widget-accent-strong),var(--widget-accent)) !important;
+  color: #fff !important;
+  border-color: var(--widget-accent) !important;
+}
+html[data-theme] :is(
+  .speaking-question-nav button.done,.employer-chapter-card.is-complete,
+  .employer-test-explanation.correct
+) {
+  background: var(--widget-success) !important;
+  color: var(--widget-success-ink) !important;
+  border-color: color-mix(in srgb,var(--sage) 55%,var(--widget-border)) !important;
+}
+html[data-theme] :is(
+  .speaking-question-nav button.active,.speaking-question-nav button.done,
+  .speaking-secondary:hover,.speaking-listen:hover,
+  .employer-test-options button:hover,.employer-lesson-tabs button:hover
+) { border-color: var(--widget-accent); }
+html[data-theme] :is(
+  .speaking-progress,.employer-course-progress-track,
+  .employer-lesson-step-track,.progress-track
+) { background: var(--widget-track) !important; }
+html[data-theme] :is(
+  .speaking-progress span,.employer-course-progress-track span,
+  .employer-lesson-step-track span,.progress-track div
+) { background: var(--widget-accent) !important; }
+html[data-theme] :is(
+  .speaking-recorder textarea,.answer-input,.answer-practice textarea,
+  .chat-input-row input,.mock-panel textarea,.assessment-panel textarea
+):focus {
+  outline: 3px solid var(--widget-focus);
+  border-color: var(--widget-accent);
+}
+html[data-theme="midnight"] :is(
+  .speaking-recorder textarea,.speaking-question-nav button,
+  .speaking-secondary,.speaking-listen,.speaking-feedback-columns>div,
+  .employer-test-options button,.employer-lesson-tabs button,
+  .employer-mode-tabs button,.employer-test-question input,
+  .employer-test-question textarea
+) { background: #302b3a !important; color: var(--widget-copy) !important; border-color: var(--widget-border) !important; }
+html[data-theme="midnight"] :is(
+  .speaking-question-nav button.active,.speaking-primary,.speaking-submit,
+  .employer-stage-complete,.employer-test-options button.selected,
+  .employer-lesson-tabs button.selected,.employer-mode-tabs button.selected
+) { background: linear-gradient(110deg,#8f79b4,#b59bdc) !important; color: #211b2b !important; }
