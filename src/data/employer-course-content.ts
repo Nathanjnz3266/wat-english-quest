@@ -1,3 +1,5 @@
+import { employerSections } from "./course";
+
 export type EmployerLessonDetail = {
   subtitle: string;
   outcomes: string[];
@@ -11,7 +13,7 @@ export type EmployerLessonDetail = {
 
 const employerMasterLessonDetails: EmployerLessonDetail[] = [
   {
-    subtitle: "A practical 45-minute masterclass: understand what employers are listening for, build truthful answers, prove your strengths with evidence, and communicate safely and professionally.",
+    subtitle: "A structured 180-minute bootcamp: understand what employers are listening for, build truthful answers, prove your strengths with evidence, and communicate safely and professionally.",
     outcomes: [
       "วิเคราะห์สิ่งที่นายจ้างต้องการประเมินจากคำถามสัมภาษณ์",
       "ตอบคำถามหลักด้วยภาษาอังกฤษที่ชัดเจน เป็นธรรมชาติ และตรงประเด็น",
@@ -129,7 +131,7 @@ const chapterSubtitles = [
 ];
 export const employerLessonDetails: EmployerLessonDetail[] = chapterSectionGroups.map((indexes,index) => {
  const master=employerMasterLessonDetails[0];
- return {...master,subtitle:chapterSubtitles[index],outcomes:[master.sections[indexes[0]].title,"Practise clear, truthful and relevant answers"],sections:indexes.map(i=>master.sections[i]),framework: { ...([
+ return {...master,subtitle:chapterSubtitles[index],outcomes:[master.sections[indexes[0]].title,"Practise clear, truthful and relevant answers"],sections:(()=>{const base=indexes.map(i=>master.sections[i]);const paragraphs=base.flatMap(section=>section.explanation.split(/\n{2,}/).filter(Boolean).map((explanation,part)=>({...section,title:part===0?section.title.replace(/\s*\([^)]*min\)/,""):section.title.split(" — ")[0]+" · "+(part+1),explanation})));const vocab=master.vocabulary.slice(0,6).map(item=>({title:"Vocabulary · "+item.term,explanation:"คำศัพท์ในบทนี้: "+item.term+" หมายถึง "+item.meaning+" ฝึกใช้ในบริบทสัมภาษณ์และการทำงานจริง",example:item.example,thai:item.meaning}));const prompts=employerSections[index].prompts.map((prompt,i)=>({title:"Interview prompt · "+(i+1),explanation:"ฝึกจับประเด็นของคำถาม แล้วตอบด้วยข้อมูลจริงของตัวเองอย่างกระชับ",example:prompt,thai:"ลองตอบคำถามนี้ด้วยประโยคของตัวเอง"}));const techniques=master.framework.steps.map((step,i)=>({title:"Response technique · "+(i+1),explanation:step+" นำหลักนี้ไปใช้กับคำถามในบทนี้ โดยตอบให้ตรงประเด็นและยกตัวอย่างที่ตรวจสอบได้",example:master.framework.sample,thai:"ใช้โครงสร้างนี้เป็นแนวทาง ไม่จำเป็นต้องท่องจำ"}));const candidates=[...paragraphs,...vocab,...prompts,...techniques];return candidates.slice(0,12).map((lesson,i)=>({...lesson,title:String(i+1).padStart(2,"0")+" · "+lesson.title}));})(),framework: { ...([
   {name:"Prepare → Review → Clarify",steps:["Review the job offer and duties","Prepare truthful examples","Write down questions you need to clarify"]},
   {name:"Who → What → Strength → Interest",steps:["Say who you are","Explain what you study or do","Share one relevant strength","Connect it to the role"]},
   {name:"Interest → Reason → Contribution",steps:["State your genuine interest","Give one specific reason","Explain how you can contribute"]},
