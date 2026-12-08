@@ -9,7 +9,7 @@ import { employerQuestionBank, visaQuestionBank } from "../../data/interview-que
 import researchSources from "../../data/research-sources.json";
 import { rolePractice, workplaceScenarios } from "../../data/employer-scenarios";
 
-type View = "home" | "visa" | "employer" | "skills" | "tutor" | "profile" | "research";
+type View = "home" | "visa" | "employer" | "skills" | "tutor" | "profile" | "research" | "settings";
 type Skill = "reading" | "listening" | "speaking";
 type Message = { role: "assistant" | "user"; text: string };
 type SkillQuestion = { q:string; a?:string[]; correct?:number; why?:string; audio?:string; rubric?:string };
@@ -40,7 +40,7 @@ const phases = [
  {id:4,title:"Phase 4 · Visa Interview Ready",range:"Chapters 16–20",start:15,end:20,weeks:"Weeks 10–12",goal:"เตรียมเอกสาร อธิบายวัตถุประสงค์ แผนอนาคต และฝึกสัมภาษณ์เต็มรูปแบบ"}
 ];
 const rankFor = (score:number) => rankBands.find(x => score >= x.min && score <= x.max) ?? rankBands[0];
-const speak = (text:string) => { if (typeof window !== "undefined" && "speechSynthesis" in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "en-US"; utterance.rate = 0.88; window.speechSynthesis.speak(utterance); } };
+const speak = (text:string) => { if (typeof window !== "undefined" && "speechSynthesis" in window) { window.speechSynthesis.cancel(); let rate=0.88; try { const settings=JSON.parse(localStorage.getItem("wat-quest-settings-v1")||"{}"); if(typeof settings.speechRate==="number") rate=settings.speechRate; } catch {} const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "en-US"; utterance.rate = rate; window.speechSynthesis.speak(utterance); } };
 function useProgress() {
  const [progress,setProgressState] = useState<Progress>(initial);
  const setProgress:Dispatch<SetStateAction<Progress>>=(action)=>setProgressState(prev=>awardEligibleAchievements(typeof action==="function"?(action as (p:Progress)=>Progress)(prev):action));
@@ -57,6 +57,12 @@ export default function Home() {
  const [view,setView] = useState<View>("home");
  const [accountRole,setAccountRole] = useState<string>("learner");
  const [accountName,setAccountName] = useState<string>("");
+ const [speechRate,setSpeechRate] = useState(0.88);
+ const [reducedMotion,setReducedMotion] = useState(false);
+ const [settingsReady,setSettingsReady] = useState(false);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
+ useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem("wat-quest-settings-v1")||"{}");if(typeof saved.speechRate==="number")setSpeechRate(saved.speechRate);if(typeof saved.reducedMotion==="boolean")setReducedMotion(saved.reducedMotion);}catch{}setSettingsReady(true);},[]);
+ useEffect(()=>{if(!settingsReady)return;localStorage.setItem("wat-quest-settings-v1",JSON.stringify({speechRate,reducedMotion}));document.documentElement.dataset.reducedMotion=reducedMotion?"true":"false";},[speechRate,reducedMotion,settingsReady]);
  useEffect(()=>{let active=true;fetch("/api/account",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(!active||!data)return;if(data.role)setAccountRole(data.role);const profile=data.profile??{};setAccountName(profile.display_name||profile.username||data.user?.email?.split("@")[0]||"Learner");}).catch(()=>{});return()=>{active=false;};},[]);
  const [activeChapter,setActiveChapter] = useState<number|null>(null);
  const [feedback,setFeedback] = useState("");
@@ -136,7 +142,7 @@ export default function Home() {
    </nav>
   </aside>
   <section className="main-content">
-   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":"Your learning profile"}</h1></div><div className="topbar-account-actions"><div className="topbar-account-identity" title="Your account"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div>{accountRole==="developer"&&<a className="role-management-shortcut" href="/manage/roles" title="Manage account roles">Role Management</a>}<LogoutButton/><button className="progress-icon-button" onClick={()=>setView("profile")} aria-label="Open My Progress" title="My Progress"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/></button></div></header>
+   <header className="topbar"><div className="mobile-brand"><span className="brand-mark">WQ</span><b>WAT English Quest</b></div><div className="page-heading"><p className="eyebrow">YOUR ENGLISH JOURNEY</p><h1>{view==="home"?"Your learning journey":view==="visa"?"J-1 Visa Journey":view==="employer"?"Employer Interview Bootcamp":view==="skills"?"English Skill Assessments":view==="tutor"?"Practice with your English Coach":view==="research"?"Interview Research Center":view==="settings"?"App settings":"Your learning profile"}</h1></div><div className="topbar-account-actions"><details className="account-menu"><summary className="account-menu-trigger" aria-label="Open account menu" title="Account menu"><Image src="/icons/person.svg" alt="" aria-hidden="true" width={22} height={22} priority/><span className="account-menu-chevron">⌄</span></summary><div className="account-menu-panel"><div className="account-menu-identity"><span className="topbar-account-title">{equippedTitle?.title ?? "New Learner"}</span><span className="topbar-account-role">{accountRole}</span><strong className="topbar-account-name">{accountName || "Learner"}</strong></div><button type="button" onClick={e=>{setView("profile");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>◉</span> My profile</button><button type="button" onClick={e=>{setView("settings");(e.currentTarget.closest("details") as HTMLDetailsElement|null)?.removeAttribute("open");}}><span>⚙</span> App settings</button>{accountRole==="developer"&&<a href="/manage/roles"><span>♙</span> Role management</a>}<div className="account-menu-divider"/><LogoutButton/></div></details></div></header>
    {view==="home" && <>
     <section className="overview-welcome">
      <div className="overview-welcome-copy"><p className="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h2>Small steps.<br/><span>Real confidence.</span></h2><p>Build the English you need for your Work & Travel journey — one chapter at a time.</p>
@@ -180,8 +186,15 @@ export default function Home() {
     {!assessmentDone && !gateMet && <p className="hint-copy">Complete at least {skillGates[skill]} chapters to unlock this assessment. Assessment results are stored locally on this device.</p>}
    </section>}
    {view==="tutor" && <section className="tutor-layout"><div className="tutor-intro"><p className="eyebrow">YOUR PRACTICE PARTNER</p><h2>Learn by asking questions</h2><p>ฝึกสร้างประโยค แก้แกรมมาร์ และซ้อมตอบคำถาม Work & Travel</p><span className="prototype-tag">Practice coach preview · API not connected</span></div><div className="chat-panel"><div className="chat-messages">{messages.map((m,i)=><div key={i} className={"chat-bubble "+m.role}>{m.text}</div>)}</div><div className="chat-input-row"><input value={chatInput} onChange={e=>setChatInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendChat()} placeholder="Ask in Thai or English…"/><button className="primary-button" onClick={sendChat}>Send</button></div></div><p className="hint-copy">หมายเหตุ: ตอนนี้เป็น Coach แบบตัวอย่างที่ใช้กฎตอบกลับ ยังไม่ได้เชื่อม GPT API และไม่มีการส่งข้อความออกนอกเครื่อง</p></section>}
+   {view==="settings" && <section className="app-settings-page">
+    <div className="settings-intro"><span className="settings-icon">⚙</span><div><p className="eyebrow">PREFERENCES</p><h2>Make your learning space yours.</h2><p>ตั้งค่าการใช้งานพื้นฐานของ WAT English Quest การตั้งค่าจะถูกบันทึกไว้ในเบราว์เซอร์นี้</p></div></div>
+    <section className="settings-card"><div className="settings-card-heading"><div><span className="settings-kicker">01 · AUDIO</span><h3>Speech playback</h3><p>ปรับความเร็วเสียงอ่านภาษาอังกฤษในบทเรียนและตัวอย่างคำตอบ</p></div><span className="settings-card-symbol">♫</span></div><div className="settings-control-row"><label htmlFor="speech-rate">Speaking speed</label><strong>{speechRate.toFixed(2)}×</strong></div><input id="speech-rate" className="settings-range" type="range" min="0.65" max="1.2" step="0.05" value={speechRate} onChange={e=>setSpeechRate(Number(e.target.value))}/><div className="settings-range-labels"><span>Slower</span><span>Natural</span><span>Faster</span></div><button className="settings-test-button" onClick={()=>speak("Hello! Welcome to WAT English Quest. Let's practise English together.")}>▶ Test voice</button></section>
+    <section className="settings-card"><div className="settings-card-heading"><div><span className="settings-kicker">02 · ACCESSIBILITY</span><h3>Display & motion</h3><p>ลดเอฟเฟกต์การเคลื่อนไหวเพื่อให้อ่านเนื้อหาได้สบายขึ้น</p></div><span className="settings-card-symbol">◐</span></div><label className="settings-toggle-row"><span><b>Reduce animations</b><small>ปิด animation และ transition ที่ไม่จำเป็น</small></span><input type="checkbox" checked={reducedMotion} onChange={e=>setReducedMotion(e.target.checked)}/></label></section>
+    <section className="settings-card settings-info-card"><span className="settings-kicker">03 · APP INFORMATION</span><h3>WAT English Quest</h3><p>Learning tools for your Work & Travel USA journey.</p><div><span>Account role</span><b>{accountRole}</b></div><div><span>Settings storage</span><b>This browser only</b></div><div><span>Version</span><b>Learning Preview</b></div></section>
+    <button className="settings-back-button" onClick={()=>setView("home")}>← Back to learning overview</button>
+   </section>}
    {view==="profile" && <section className="profile-page">
-    <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>Learner</h2><p>Track your English-learning journey, achievements and next milestones.</p></div><span className="profile-local-tag"><span/> LOCAL PROFILE</span></div>
+    <div className="profile-welcome"><div className="profile-identity"><span className="profile-title-prefix">{equippedTitle?equippedTitle.title:"NEW LEARNER"}</span><h2>{accountName || "Learner"}</h2><p>Track your English-learning journey, achievements and next milestones.</p></div><span className="profile-local-tag"><span/> LOCAL PROFILE</span></div>
     <div className="profile-overview-grid">
      <section className="profile-rank-card">
       <div className="profile-rank-card-top"><span className="profile-rank-icon">✦</span><span className="profile-rank-kicker">YOUR CURRENT RANK</span><span className="profile-rank-index">RANK {rankBands.findIndex(r=>r.name===currentRank.name)+1} / {rankBands.length}</span></div>
